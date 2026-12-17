@@ -7,7 +7,7 @@ const YT = 'https://www.youtube.com/@SystemsThatShip';
 const LI = 'https://www.linkedin.com/in/amit-kumar-cloud-data-and-ai/';
 
 const courses = [
-  { id: 'docker', title: 'Docker for Engineers', icon: '🐳', category: 'Containers', level: 'Beginner', description: 'Build reliable container images, compose applications and ship confidently.', lessons: ['Container fundamentals', 'Build optimized images', 'Networking and volumes', 'Multi-service Compose', 'Security basics', 'Publish an image'] },
+  { id: 'docker', title: 'Docker for Engineers', icon: '🐳', category: 'Containers', level: 'Beginner', description: 'Build reliable container images, compose applications and ship confidently.', availableLessons: 6, playlist: 'https://www.youtube.com/watch?v=pcsSJFDM8sQ&list=PLTdHh3FCMVrM', lessons: ['Introduction to Docker', 'Docker Architecture & First Containers', 'Dockerfile & Building Custom Images', 'Docker Volumes & Persistent Storage', 'Docker Networking', 'Docker Compose', 'Multi-Container Applications', 'Docker Security & Best Practices'] },
   { id: 'kubernetes', title: 'Kubernetes & CKA Labs', icon: '☸️', category: 'Kubernetes', level: 'Intermediate', description: 'Clusters, workloads, storage, networking, security and real troubleshooting labs.', lessons: ['Understand cluster architecture', 'Deploy and manage workloads', 'Explore Services and Ingress', 'Configure storage', 'Set up RBAC', 'Troubleshoot a failed workload'] },
   { id: 'gitops', title: 'GitOps & Argo CD', icon: '🔁', category: 'GitOps', level: 'Intermediate', description: 'Deploy declaratively with Argo CD, Helm, Kustomize and automation.', lessons: ['GitOps principles', 'Argo CD installation', 'Create an application', 'Helm and Kustomize', 'Sync and promotion', 'Debug drift'] },
   { id: 'cloud', title: 'Cloud Engineering', icon: '☁️', category: 'Cloud', level: 'Beginner', description: 'Cloud architecture, networking, automation and platform operations.', lessons: ['Cloud foundations', 'Networking', 'Identity and access', 'Compute and storage', 'Architecture patterns', 'Resilience'] },
@@ -17,6 +17,13 @@ const courses = [
   { id: 'linux', title: 'Linux & Networking', icon: '🖥️', category: 'Foundations', level: 'Beginner', description: 'The infrastructure fundamentals behind dependable systems.', lessons: ['Command line', 'Processes', 'Networking tools', 'Storage', 'SSH and permissions', 'Troubleshooting'] },
   { id: 'security', title: 'Cloud-Native Security', icon: '🛡️', category: 'Platform', level: 'Advanced', description: 'Protect secrets, access and workloads with practical security patterns.', lessons: ['Threat models', 'RBAC', 'Secrets', 'Image scanning', 'Policy as code', 'Auditing'] },
 ];
+
+/* Lessons before `availableLessons` are published; the rest are planned (shown disabled) */
+const availableCount = (c) => c.availableLessons ?? c.lessons.length;
+const topicLabel = (c) => {
+  const a = availableCount(c);
+  return a === c.lessons.length ? `${a} topics` : `${a} available · ${c.lessons.length - a} planned`;
+};
 
 const app = document.getElementById('app');
 
@@ -37,7 +44,7 @@ function courseCard(c, i) {
       <h3>${escapeHTML(c.title)}</h3>
       <p>${escapeHTML(c.description)}</p>
     </div>
-    <div class="card-foot"><span class="card-link-label">Explore course</span><span>${c.lessons.length} topics</span></div>
+    <div class="card-foot"><span class="card-link-label">Explore course</span><span>${topicLabel(c)}</span></div>
   </a>`;
 }
 
@@ -50,7 +57,7 @@ function courseTile(c, i) {
       <h3>${escapeHTML(c.title)}</h3>
       <p>${escapeHTML(c.description)}</p>
     </div>
-    <div class="card-foot"><span class="card-link-label">${escapeHTML(c.title)}</span><span class="tile-count">${c.lessons.length} topics</span></div>
+    <div class="card-foot"><span class="card-link-label">${escapeHTML(c.title)}</span><span class="tile-count">${topicLabel(c)}</span></div>
   </a>`;
 }
 
@@ -184,13 +191,14 @@ function readProgress(id) {
 
 function detail(c) {
   const saved = readProgress(c.id);
-  const pc = Math.round((c.lessons.filter((_, i) => saved.includes(i)).length / c.lessons.length) * 100);
+  const avail = availableCount(c);
+  const pc = avail ? Math.round((c.lessons.filter((_, i) => i < avail && saved.includes(i)).length / avail) * 100) : 0;
   const [first, ...rest] = c.title.split(' ');
   return `
   <section class="detail">
     <a class="back-link" href="#/courses">← Back to courses</a>
     <div class="detail-head">
-      ${eyebrow(`${c.category} · ${c.level} · ${c.lessons.length} topics`)}
+      ${eyebrow(`${c.category} · ${c.level} · ${topicLabel(c)}`)}
       <h1>${escapeHTML(first)}${rest.length ? ` <span>${escapeHTML(rest.join(' '))}</span>` : ''}</h1>
       <p>${escapeHTML(c.description)}</p>
     </div>
@@ -199,8 +207,11 @@ function detail(c) {
         <section class="box">
           <h2>Course outline</h2>
           <p>Check off topics as you complete them. Progress is saved in your browser.</p>
-          <div id="lessonList">${c.lessons.map((l, i) => `
-            <div class="lesson"><label><input type="checkbox" data-index="${i}" ${saved.includes(i) ? 'checked' : ''}><span>${pad(i + 1)} · ${escapeHTML(l)}</span></label></div>`).join('')}
+          <div id="lessonList">${c.lessons.map((l, i) => {
+            const planned = i >= avail;
+            return `
+            <div class="lesson${planned ? ' planned' : ''}"><label><input type="checkbox" data-index="${i}" ${planned ? 'disabled' : saved.includes(i) ? 'checked' : ''}><span>${pad(i + 1)} · ${escapeHTML(l)}</span>${planned ? '<span class="lesson-status">Planned</span>' : ''}</label></div>`;
+          }).join('')}
           </div>
         </section>
         <section class="box">
@@ -214,7 +225,7 @@ function detail(c) {
           <p id="progressLabel" aria-live="polite">${pc}% complete</p>
           <div id="progressbar" class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${pc}%"></span></div>
           <p>These are course outlines — follow the hands-on walkthroughs on YouTube and GitHub.</p>
-          <div class="btn-stack">${btnGhost('GitHub', GH)}${btnGhost('YouTube', YT)}</div>
+          <div class="btn-stack">${c.playlist ? `<a class="btn" href="${c.playlist}" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>` : ''}${btnGhost('GitHub', GH)}${btnGhost('YouTube', YT)}</div>
         </div>
       </aside>
     </div>
@@ -222,8 +233,8 @@ function detail(c) {
 }
 
 function attachProgress(id) {
-  document.querySelectorAll('#lessonList input').forEach((x) => x.addEventListener('change', () => {
-    const all = [...document.querySelectorAll('#lessonList input')];
+  document.querySelectorAll('#lessonList input:not(:disabled)').forEach((x) => x.addEventListener('change', () => {
+    const all = [...document.querySelectorAll('#lessonList input:not(:disabled)')];
     const selected = all.filter((el) => el.checked).map((el) => Number(el.dataset.index));
     const percent = Math.round((selected.length / all.length) * 100);
     try { localStorage.setItem('sts-' + id, JSON.stringify(selected)); } catch { /* private mode */ }

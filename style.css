@@ -281,6 +281,13 @@ main { min-height: 62vh; }
 .lesson label { display: flex; gap: 14px; cursor: pointer; align-items: center; font-size: 14px; }
 .lesson label:hover { color: var(--mint); }
 .lesson input { accent-color: var(--mint); width: 17px; height: 17px; flex: none; }
+.lesson.planned label { color: #8c8c8c; cursor: not-allowed; }
+.lesson.planned input { opacity: .35; }
+.lesson-status {
+  margin-left: auto; flex: none; padding: 3px 7px;
+  border: 1px solid rgba(167, 228, 195, .27); border-radius: 3px;
+  color: var(--mint); font: 9px var(--mono); letter-spacing: .06em; text-transform: uppercase;
+}
 .progress { background: #2b2b2b; height: 8px; border-radius: 20px; overflow: hidden; margin: 17px 0; }
 .progress span { display: block; height: 100%; background: var(--mint); transition: width .2s ease; }
 .btn-stack { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
