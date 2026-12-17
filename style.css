@@ -113,7 +113,7 @@ main { min-height: 62vh; }
 .section-heading h2 { margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 600; line-height: 1.08; }
 .section-heading h2 .grey { color: #777; }
 .section-sub { max-width: 62ch; margin: 14px 0 0; color: var(--muted); font-size: 17px; }
-.section-index { padding-bottom: 4px; color: #777; font: 11px var(--mono); letter-spacing: .08em; white-space: nowrap; }
+.section-index { padding-bottom: 4px; color: #8c8c8c; font: 11px var(--mono); letter-spacing: .08em; white-space: nowrap; }
 
 /* ---------- Hero (two-column, roadmap card right) ---------- */
 .hero {
@@ -147,7 +147,7 @@ main { min-height: 62vh; }
 }
 .roadmap-mark { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid #393939; border-radius: 50%; color: var(--mint); font-size: 15px; }
 .roadmap-step { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 20px 0; border-bottom: 1px solid #252525; }
-.roadmap-number { padding-top: 2px; color: #777; font: 11px var(--mono); }
+.roadmap-number { padding-top: 2px; color: #8c8c8c; font: 11px var(--mono); }
 .roadmap-step > div { display: grid; gap: 4px; }
 .roadmap-step strong { font: 600 14px var(--sans); }
 .roadmap-step > div > span { color: var(--faint); font-size: 12px; line-height: 1.5; }
@@ -216,7 +216,7 @@ main { min-height: 62vh; }
 .method-intro > p:last-child { max-width: 36ch; margin: 20px 0 0; color: #999; font-size: 15px; }
 .method-steps article { display: grid; grid-template-columns: 34px 1fr 30px; align-items: start; gap: 15px; padding: 21px 0; border-bottom: 1px solid var(--line-soft); }
 .method-steps article:first-child { padding-top: 0; }
-.method-number { padding-top: 4px; color: #777; font: 12px var(--mono); }
+.method-number { padding-top: 4px; color: #8c8c8c; font: 12px var(--mono); }
 .method-steps h3 { margin: 0 0 5px; font-size: 19px; font-weight: 600; }
 .method-steps p { margin: 0; color: #999; font-size: 14px; }
 .method-symbol { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid #303030; border-radius: 50%; color: #bbb; font-size: 11px; }
@@ -256,8 +256,8 @@ main { min-height: 62vh; }
   background: transparent; color: var(--text); font-size: 16px;
 }
 .search-wrap input::placeholder { color: #777; }
-.search-scope { flex: none; color: #777; font: 10px var(--mono); letter-spacing: .08em; }
-.results-note { margin: 14px 0 0; color: #777; font: 12px var(--mono); }
+.search-scope { flex: none; color: #8c8c8c; font: 10px var(--mono); letter-spacing: .08em; }
+.results-note { margin: 14px 0 0; color: #8c8c8c; font: 12px var(--mono); }
 .tiles-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 26px; padding-bottom: 96px; }
 .course-tile { min-height: 210px; padding: 22px; border-radius: 10px; background: linear-gradient(145deg, #121212, #080808 75%); }
 .course-tile .card-copy h3 { font-size: clamp(21px, 3vw, 30px); line-height: 1.16; max-width: 24ch; }
@@ -293,7 +293,7 @@ main { min-height: 62vh; }
 .content-intro { max-width: 62ch; margin: 22px 0 0; color: #aaa; font-size: 18px; line-height: 1.75; }
 .stages { border-top: 1px solid var(--line); margin-top: 8px; }
 .stages article { display: grid; grid-template-columns: 32px 1fr 20px; gap: 15px; align-items: start; padding: 22px 8px; border-bottom: 1px solid var(--line); }
-.stage-number { padding-top: 4px; color: #777; font: 11px var(--mono); }
+.stage-number { padding-top: 4px; color: #8c8c8c; font: 11px var(--mono); }
 .stages h3 { margin: 0 0 5px; font-size: 18px; font-weight: 600; }
 .stage-topics { color: #ccc; font: 12px var(--sans); }
 .stages p { margin: 7px 0 0; color: #999; font-size: 14px; line-height: 1.6; }
@@ -304,7 +304,7 @@ main { min-height: 62vh; }
 .two-col .body-copy p { margin: 0 0 18px; color: #aaa; font-size: 15px; line-height: 1.8; }
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; padding: 54px 0; }
 .pillars article { min-height: 180px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: #090909; }
-.pillars article > span { color: #777; font: 11px var(--mono); }
+.pillars article > span { color: #8c8c8c; font: 11px var(--mono); }
 .pillars h3 { margin: 22px 0 8px; font-size: 17px; font-weight: 600; }
 .pillars p { margin: 0; color: #999; font-size: 13px; line-height: 1.6; }
 .about-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .8fr); gap: clamp(38px, 7vw, 100px); align-items: center; }
@@ -315,7 +315,7 @@ main { min-height: 62vh; }
 .profile-card > p { margin: 0; color: #aaa; font-size: 14px; line-height: 1.65; }
 .profile-facts { display: grid; gap: 15px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #2a2a2a; }
 .profile-facts strong { display: block; margin-top: 4px; color: #ddd; font: 500 13px/1.5 var(--sans); }
-.profile-facts span { color: #777; font: 9px var(--mono); letter-spacing: .1em; }
+.profile-facts span { color: #8c8c8c; font: 9px var(--mono); letter-spacing: .1em; }
 .social-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
 .social-row a {
   display: inline-flex; align-items: center; gap: 9px; padding: 9px 13px;
@@ -335,12 +335,12 @@ main { min-height: 62vh; }
 .footer-brand-name { color: var(--text); text-decoration: none; font: 700 22px/1.2 var(--sans); letter-spacing: -.02em; }
 .footer-brand p { max-width: 38ch; margin: 14px 0 0; color: var(--faint); font: 14px/1.7 var(--sans); }
 .footer-links { display: grid; align-content: start; justify-items: start; gap: 10px; }
-.footer-links p { margin: 0 0 6px; color: #666; font: 600 11px var(--mono); letter-spacing: .12em; }
+.footer-links p { margin: 0 0 6px; color: #8c8c8c; font: 600 11px var(--mono); letter-spacing: .12em; }
 .footer-links a { color: #bbb; text-decoration: none; font: 500 14px/1.5 var(--sans); }
 .footer-links a:hover, .footer-links a:focus-visible { color: var(--text); }
 .footer-bottom {
   display: flex; justify-content: space-between; gap: 20px; max-width: 1400px; margin: 48px auto 0;
-  padding-top: 22px; border-top: 1px solid #242424; color: #666;
+  padding-top: 22px; border-top: 1px solid #242424; color: #8c8c8c;
   font: 500 11px/1.5 var(--mono); letter-spacing: .04em;
 }
 

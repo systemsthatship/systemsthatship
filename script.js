@@ -351,6 +351,19 @@ function route() {
   document.getElementById('nav-links').classList.remove('open');
   document.getElementById('menu-btn').setAttribute('aria-expanded', 'false');
 
+  /* Per-page title + description (hash routing otherwise leaves them static) */
+  const brand = 'Systems That Ship';
+  const pageMeta = path === '/' ? ['From Kubernetes to AI', 'Practical, project-led learning from Kubernetes and cloud-native platforms to GitOps, platform engineering and AI.']
+    : path === '/courses' ? ['Courses', 'Browse Systems That Ship course outlines: Docker, Kubernetes, GitOps, cloud, platform engineering and AI agents.']
+    : current ? [`${current.title}`, `${current.description} ${current.lessons.length} topics, hands-on and production-minded.`]
+    : path === '/roadmap' ? ['Roadmap', 'The Systems That Ship learning roadmap: foundations, automated delivery, then intelligent AI systems.']
+    : path === '/about' ? ['About', 'About Systems That Ship and Amit — cloud-native and platform engineering, from Kubernetes to AI.']
+    : path === '/contact' ? ['Contact', 'Connect with Systems That Ship on YouTube, GitHub and LinkedIn.']
+    : ['Page not found', 'That path does not exist on Systems That Ship.'];
+  document.title = `${pageMeta[0]} — ${brand}`;
+  const descEl = document.querySelector('meta[name="description"]');
+  if (descEl) descEl.setAttribute('content', pageMeta[1]);
+
   if (path === '/courses') initializeCatalog();
   if (current) attachProgress(current.id);
 
@@ -400,6 +413,23 @@ quick.addEventListener('input', updateQuick);
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !modal.hidden) closeSearch();
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); modal.hidden ? openSearch() : closeSearch(); }
+  /* Keep Tab focus inside the open search dialog */
+  if (e.key === 'Tab' && !modal.hidden) {
+    const focusable = [...modal.querySelectorAll('button, input, a[href]')].filter((el) => !el.disabled && el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+});
+
+/* Skip link: move focus without changing the hash (the router would 404 on #app) */
+document.querySelector('.skip-link').addEventListener('click', (e) => {
+  e.preventDefault();
+  const main = document.getElementById('app');
+  main.focus();
+  window.scrollTo(0, 0);
 });
 
 /* ---------- Mobile menu + init ---------- */
