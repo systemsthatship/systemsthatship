@@ -184,8 +184,9 @@ main { min-height: 62vh; position: relative; z-index: 1; }
 .roadmap-step > div { display: grid; gap: 4px; }
 .roadmap-step strong { font: 600 14px var(--sans); }
 .roadmap-step > div > span { color: var(--faint); font-size: 12px; line-height: 1.5; }
-.roadmap-state { padding: 4px 6px; border: 1px solid #343434; border-radius: 3px; color: #aaa; font: 9px var(--mono); letter-spacing: .04em; white-space: nowrap; }
-.roadmap-next .roadmap-state { border-color: rgba(167, 228, 195, .27); color: var(--mint); }
+.roadmap-state { padding: 4px 7px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 3px; background: rgba(255, 255, 255, .07); color: #dddddd; font: 9px var(--mono); letter-spacing: .04em; white-space: nowrap; }
+.roadmap-next .roadmap-state { border-color: rgba(167, 228, 195, .4); background: rgba(167, 228, 195, .16); color: var(--mint); }
+.roadmap-soon .roadmap-state { border-color: rgba(148, 163, 184, .35); background: rgba(148, 163, 184, .16); color: #b8c5d8; }
 .roadmap-foot { margin: 16px 0 0; color: var(--faint); font: 11px var(--sans); }
 
 /* ---------- Highlights strip + topics ticker ---------- */
