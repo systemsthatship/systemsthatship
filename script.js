@@ -7,7 +7,7 @@ const YT = 'https://www.youtube.com/@SystemsThatShip';
 const LI = 'https://www.linkedin.com/in/amit-kumar-cloud-data-and-ai/';
 
 const courses = [
-  { id: 'docker', title: 'Docker for Engineers', icon: '🐳', category: 'Containers', level: 'Beginner', description: 'Build reliable container images, compose applications and ship confidently.', availableLessons: 6, playlist: 'https://www.youtube.com/watch?v=pcsSJFDM8sQ&list=PLTdHh3FCMVrM', lessons: ['Introduction to Docker', 'Docker Architecture & First Containers', 'Dockerfile & Building Custom Images', 'Docker Volumes & Persistent Storage', 'Docker Networking', 'Docker Compose', 'Multi-Container Applications', 'Docker Security & Best Practices'] },
+  { id: 'docker', title: 'Docker for Engineers', icon: '🐳', category: 'Containers', level: 'Beginner', status: 'available', description: 'Build reliable container images, compose applications and ship confidently.', availableLessons: 6, playlist: 'https://www.youtube.com/watch?v=pcsSJFDM8sQ&list=PLTdHh3FCMVrM', lessons: ['Introduction to Docker', 'Docker Architecture & First Containers', 'Dockerfile & Building Custom Images', 'Docker Volumes & Persistent Storage', 'Docker Networking', 'Docker Compose', 'Multi-Container Applications', 'Docker Security & Best Practices'] },
   { id: 'kubernetes', title: 'Kubernetes & CKA Labs', icon: '☸️', category: 'Kubernetes', level: 'Intermediate', description: 'Clusters, workloads, storage, networking, security and real troubleshooting labs.', lessons: ['Understand cluster architecture', 'Deploy and manage workloads', 'Explore Services and Ingress', 'Configure storage', 'Set up RBAC', 'Troubleshoot a failed workload'] },
   { id: 'gitops', title: 'GitOps & Argo CD', icon: '🔁', category: 'GitOps', level: 'Intermediate', description: 'Deploy declaratively with Argo CD, Helm, Kustomize and automation.', lessons: ['GitOps principles', 'Argo CD installation', 'Create an application', 'Helm and Kustomize', 'Sync and promotion', 'Debug drift'] },
   { id: 'cloud', title: 'Cloud Engineering', icon: '☁️', category: 'Cloud', level: 'Beginner', description: 'Cloud architecture, networking, automation and platform operations.', lessons: ['Cloud foundations', 'Networking', 'Identity and access', 'Compute and storage', 'Architecture patterns', 'Resilience'] },
@@ -24,6 +24,10 @@ const topicLabel = (c) => {
   const a = availableCount(c);
   return a === c.lessons.length ? `${a} topics` : `${a} available · ${c.lessons.length - a} planned`;
 };
+/* Only courses flagged status:'available' are published; everything else is Private for now */
+const statusBadge = (c) => c.status === 'available'
+  ? '<span class="course-status available">Available Now</span>'
+  : '<span class="course-status private">Private</span>';
 
 const app = document.getElementById('app');
 
@@ -43,6 +47,7 @@ function courseCard(c, i) {
       <span class="card-label">${escapeHTML(c.category)} · ${escapeHTML(c.level)}</span>
       <h3>${escapeHTML(c.title)}</h3>
       <p>${escapeHTML(c.description)}</p>
+      ${statusBadge(c)}
     </div>
     <div class="card-foot"><span class="card-link-label">Explore course</span><span>${topicLabel(c)}</span></div>
   </a>`;
@@ -56,6 +61,7 @@ function courseTile(c, i) {
       <span class="card-label">${escapeHTML(c.category)} · ${escapeHTML(c.level)}</span>
       <h3>${escapeHTML(c.title)}</h3>
       <p>${escapeHTML(c.description)}</p>
+      ${statusBadge(c)}
     </div>
     <div class="card-foot"><span class="card-link-label">${escapeHTML(c.title)}</span><span class="tile-count">${topicLabel(c)}</span></div>
   </a>`;
@@ -201,6 +207,7 @@ function detail(c) {
       ${eyebrow(`${c.category} · ${c.level} · ${topicLabel(c)}`)}
       <h1>${escapeHTML(first)}${rest.length ? ` <span>${escapeHTML(rest.join(' '))}</span>` : ''}</h1>
       <p>${escapeHTML(c.description)}</p>
+      ${statusBadge(c)}
     </div>
     <div class="detail-layout">
       <div>
