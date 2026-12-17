@@ -42,6 +42,15 @@ Repositories will include practical exercises, manifests, scripts, architecture 
 - **LinkedIn:** [https://www.linkedin.com/in/amit-kumar-cloud-data-and-ai/]
 - **GitHub:** [@amitvashist7](https://github.com/amitvashist7)
 
+## 🌐 Website
+
+This repository is also the website: plain HTML/CSS/JS, no build step.
+
+- **Pages:** Home, Courses (filterable outlines with progress tracking), Roadmap, About, Contact — hash-routed (`#/courses/kubernetes`, etc.), with a `Ctrl/⌘ K` quick-search.
+- **Style:** near-black surfaces, Bricolage Grotesque + Literata + JetBrains Mono.
+- **Run locally:** open `index.html`, or serve the folder (`npx serve .`).
+- **Deploy:** publish via GitHub Pages (Settings → Pages → deploy from this branch), or any static host pointed at the repo root.
+
 ---
 
 *Learn. Build. Automate. Operate. Innovate.*
