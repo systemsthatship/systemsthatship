@@ -10,8 +10,8 @@ Through **Systems That Ship**, I share hands-on labs, practical tutorials, archi
 
 ## 🧭 What You'll Find Here
 
-- ☸️ **Kubernetes & CKA** — Cluster architecture, workloads, networking, storage, security, and troubleshooting labs.
 - 🐳 **Docker & Containers** — Container fundamentals, image optimization, and application deployment.
+- ☸️ **Kubernetes & CKA** — Cluster architecture, workloads, networking, storage, security, and troubleshooting labs.
 - ☁️ **Cloud & Infrastructure** — AWS, Azure, OCI, IBM Cloud, Infrastructure as Code, and automation.
 - 🔄 **GitOps & Delivery** — Argo CD, Helm, Kustomize, CI/CD, and declarative deployments.
 - 🏗️ **Platform Engineering** — Internal Developer Platforms, self-service infrastructure, golden paths, and developer experience.
@@ -41,8 +41,9 @@ Repositories will include practical exercises, manifests, scripts, architecture 
 - **YouTube:** Systems That Ship — [https://www.youtube.com/@SystemsThatShip]
 - **LinkedIn:** [https://www.linkedin.com/in/amit-kumar-cloud-data-and-ai/]
 - **GitHub:** [@amitvashist7](https://github.com/amitvashist7)
+- **WebUrl** [https://systemsthatship.github.io/systemsthatship/#/]
 
-## 🌐 Website
+## 🌐 Website [ https://systemsthatship.github.io/systemsthatship/#/ ]
 
 This repository is also the website: plain HTML/CSS/JS, no build step.
 
