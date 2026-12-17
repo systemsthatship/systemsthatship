@@ -1,160 +1,36 @@
-const courses = [
-
-  {
-    title: "Kubernetes Mastery",
-    icon: "☸️",
-    description:
-      "Learn Kubernetes architecture, workloads, networking, storage, security and troubleshooting.",
-    link:
-      "https://github.com/systemsthatship"
-  },
-
-  {
-    title: "Docker & Containers",
-    icon: "🐳",
-    description:
-      "Master Docker images, containers, networking, Compose and production container practices.",
-    link:
-      "https://github.com/systemsthatship"
-  },
-
-  {
-    title: "Cloud Engineering",
-    icon: "☁️",
-    description:
-      "Explore AWS, Azure, infrastructure automation and cloud architecture.",
-    link:
-      "https://github.com/systemsthatship"
-  },
-
-  {
-    title: "GitOps with Argo CD",
-    icon: "🔄",
-    description:
-      "Build declarative deployment pipelines using GitOps, Argo CD, Helm and Kubernetes.",
-    link:
-      "https://github.com/systemsthatship"
-  },
-
-  {
-    title: "Platform Engineering",
-    icon: "🏗️",
-    description:
-      "Build internal developer platforms, golden paths and self-service infrastructure.",
-    link:
-      "https://github.com/systemsthatship"
-  },
-
-  {
-    title: "AI Agent Engineering",
-    icon: "🤖",
-    description:
-      "Explore intelligent agents, MCP, AI-powered operations and production AI systems.",
-    link:
-      "https://github.com/systemsthatship"
-  }
-
+'use strict';
+const GH='https://github.com/systemsthatship',YT='https://www.youtube.com/@SystemsThatShip',LI='https://www.linkedin.com/in/amit-kumar-cloud-data-and-ai/';
+const courses=[
+{id:'kubernetes',title:'Kubernetes & CKA Labs',icon:'☸️',category:'Kubernetes',level:'Intermediate',description:'Clusters, workloads, storage, networking, security and real troubleshooting labs.',lessons:['Understand cluster architecture','Deploy and manage workloads','Explore Services and Ingress','Configure storage','Set up RBAC','Troubleshoot a failed workload']},
+{id:'docker',title:'Docker for Engineers',icon:'🐳',category:'Containers',level:'Beginner',description:'Build reliable container images, compose applications and ship confidently.',lessons:['Container fundamentals','Build optimized images','Networking and volumes','Multi-service Compose','Security basics','Publish an image']},
+{id:'gitops',title:'GitOps & Argo CD',icon:'🔁',category:'GitOps',level:'Intermediate',description:'Deploy declaratively with Argo CD, Helm, Kustomize and automation.',lessons:['GitOps principles','Argo CD installation','Create an application','Helm and Kustomize','Sync and promotion','Debug drift']},
+{id:'cloud',title:'Cloud Engineering',icon:'☁️',category:'Cloud',level:'Beginner',description:'Cloud architecture, networking, automation and platform operations.',lessons:['Cloud foundations','Networking','Identity and access','Compute and storage','Architecture patterns','Resilience']},
+{id:'platform',title:'Platform Engineering',icon:'🏗️',category:'Platform',level:'Advanced',description:'Self-service infrastructure, golden paths and great developer experience.',lessons:['Platform thinking','Golden paths','Developer portals','Infrastructure APIs','Observability','Measure adoption']},
+{id:'agents',title:'AI Agent Engineering',icon:'🤖',category:'AI',level:'Advanced',description:'Build useful AI-agent workflows, tools and cloud-native integrations.',lessons:['Agent fundamentals','Tools and function calls','MCP overview','Orchestration','Evaluation and safeguards','Operate agents']},
+{id:'terraform',title:'Terraform & IaC',icon:'🧱',category:'Cloud',level:'Intermediate',description:'Write repeatable infrastructure definitions and manage environments safely.',lessons:['Terraform workflow','Resources','Variables','State','Modules','CI plans']},
+{id:'linux',title:'Linux & Networking',icon:'🖥️',category:'Foundations',level:'Beginner',description:'The infrastructure fundamentals behind dependable systems.',lessons:['Command line','Processes','Networking tools','Storage','SSH and permissions','Troubleshooting']},
+{id:'security',title:'Cloud-Native Security',icon:'🛡️',category:'Platform',level:'Advanced',description:'Protect secrets, access and workloads with practical security patterns.',lessons:['Threat models','RBAC','Secrets','Image scanning','Policy as code','Auditing']}
 ];
-
-const courseGrid = document.getElementById("courseGrid");
-
-const searchInput = document.getElementById("courseSearch");
-
-function renderCourses(courseList) {
-
-  courseGrid.innerHTML = "";
-
-  if (courseList.length === 0) {
-    const message = document.createElement("p");
-    message.className = "empty-state";
-    message.textContent = "No courses found.";
-    courseGrid.appendChild(message);
-    return;
-  }
-
-  courseList.forEach((course, index) => {
-
-    const card = document.createElement("article");
-    card.className = "course-card";
-
-    const number = document.createElement("span");
-    number.className = "course-number";
-    number.textContent =
-      String(index + 1).padStart(2, "0") + " / COURSE";
-
-    const icon = document.createElement("div");
-    icon.className = "course-icon";
-    icon.textContent = course.icon;
-
-    const title = document.createElement("h3");
-    title.textContent = course.title;
-
-    const description = document.createElement("p");
-    description.textContent = course.description;
-
-    const link = document.createElement("a");
-    link.className = "course-link";
-    link.href = course.link;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.textContent = "Explore Course →";
-
-    card.append(
-      number,
-      icon,
-      title,
-      description,
-      link
-    );
-
-    courseGrid.appendChild(card);
-
-  });
-
-}
-
-// INITIAL LOAD
-
-renderCourses(courses);
-
-// SEARCH
-
-searchInput.addEventListener("input", () => {
-
-  const query = searchInput.value.toLowerCase();
-
-  const filteredCourses = courses.filter(course =>
-    course.title.toLowerCase().includes(query) ||
-    course.description.toLowerCase().includes(query)
-  );
-
-  renderCourses(filteredCourses);
-
-});
-
-// MOBILE MENU
-
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
-
-menuToggle.addEventListener("click", () => {
-
-  const isOpen = navLinks.classList.toggle("active");
-
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-  });
-
-});
-
-// COPYRIGHT YEAR
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+const app=document.getElementById('app');
+const escapeHTML=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(text,path,secondary=false)=>`<a class="btn ${secondary?'btn-outline':'btn-primary'}" href="#/${path}">${text}</a>`;
+const external=(text,url,secondary=false)=>`<a class="btn ${secondary?'btn-outline':'btn-primary'}" href="${url}" target="_blank" rel="noopener noreferrer">${text} ↗</a>`;
+const heading=(label,title,sub)=>`<div class="section-heading"><span class="eyebrow">${label}</span><h2>${title}</h2><p>${sub}</p></div>`;
+const card=(c,i)=>`<article class="course-card"><div class="course-meta"><span class="course-number">${String(i+1).padStart(2,'0')} / ${escapeHTML(c.category)}</span><span class="course-label">COURSE OUTLINE</span></div><div class="course-icon" aria-hidden="true">${c.icon}</div><h3>${escapeHTML(c.title)}</h3><p>${escapeHTML(c.description)}</p><div class="card-foot"><a class="course-link" href="#/courses/${c.id}">Explore course ↗</a><span class="card-level">${escapeHTML(c.level)}</span></div></article>`;
+const steps=()=>[['01','Build your foundations','Learn Linux, containers, networking and the cloud infrastructure your applications depend on.'],['02','Automate the platform','Build declarative delivery workflows, GitOps pipelines and developer-friendly platforms.'],['03','Engineer what comes next','Apply AI agents, integrations and security practices to solve meaningful problems.']].map(([no,t,p])=>`<article class="step"><span>${no}</span><h3>${t}</h3><p>${p}</p></article>`).join('');
+function home(){return `<div class="wrap"><section class="hero"><div class="pill eyebrow"><i></i> CLOUD & PLATFORM ENGINEERING LEARNING PLATFORM</div><h1 class="hero-title">Learn to build<br><em>systems that ship.</em></h1><p class="hero-desc">Practical, project-led learning for the journey from infrastructure fundamentals to cloud-native platforms, GitOps and intelligent AI systems.</p><div class="hero-actions">${btn('Explore courses →','courses')}${external('Learn on YouTube',YT,true)}</div><div class="hero-note">Built for people who want to understand, build and ship.</div><div class="roadmap-mini"><article class="mini-card"><div class="mini-no">01 / THE FOUNDATION</div><h3>Cloud foundations</h3><p>Linux, Docker, Kubernetes and infrastructure</p><div class="mini-status">● LEARNING PATH</div></article><article class="mini-card"><div class="mini-no">02 / THE PLATFORM</div><h3>Automated delivery</h3><p>GitOps, Terraform and platform engineering</p><div class="mini-status">● LEARNING PATH</div></article><article class="mini-card"><div class="mini-no">03 / WHAT'S NEXT</div><h3>Intelligent systems</h3><p>AI agents, MCP and production operations</p><div class="mini-status">● LEARNING PATH</div></article></div></section></div><div class="ticker"><div class="ticker-inner">Kubernetes <b>✳</b> Docker <b>✳</b> Terraform <b>✳</b> Argo CD <b>✳</b> Platform Engineering <b>✳</b> AI Agents <b>✳</b> GitOps</div></div><div class="wrap"><section class="section"><div class="split-heading">${heading('COURSES & LEARNING OUTLINES','<span class="accent-word">Build</span> with practical learning.','Explore the topics and projects that help you move from knowledge to implementation.')}<div style="margin-bottom:35px">${btn('All courses ↗','courses',true)}</div></div><div class="course-grid">${courses.slice(0,6).map(card).join('')}</div></section><section class="section section-centered">${heading('A PRACTICAL LEARNING PATH','From strong foundations<br>to intelligent systems.','Learn the systems behind the tools, then build workflows that go beyond a demo.')}<div class="learning-steps">${steps()}</div></section><section class="band"><div><span class="eyebrow">OPEN ENGINEERING WORKSPACE</span><h2>Less theory alone.<br>More building what matters.</h2><p>Explore hands-on projects and technical notes on GitHub.</p></div>${external('See GitHub projects',GH)}</section></div>`}
+function coursePage(){return `<div class="wrap"><section class="section">${heading('EXPLORE THE LIBRARY','Build your next skill.','Search the sample course outlines, or select a discipline to start exploring.')}<label for="courseSearch" class="eyebrow">SEARCH COURSES</label><input id="courseSearch" class="search-input" type="search" placeholder="Search Kubernetes, GitOps, Docker, AI..."><div id="filters" class="filterbar"></div><p id="results-note" class="results-note" aria-live="polite"></p><div id="courseGrid" class="course-grid"></div></section></div>`}
+function initializeCatalog(){let category='All';const el=document.getElementById('courseSearch'),filters=document.getElementById('filters'),grid=document.getElementById('courseGrid'),note=document.getElementById('results-note'),cats=['All',...new Set(courses.map(c=>c.category))];function update(){const q=el.value.toLowerCase().trim();const selected=courses.filter(c=>(category==='All'||c.category===category)&&[c.title,c.category,c.description,...c.lessons].join(' ').toLowerCase().includes(q));filters.innerHTML=cats.map(c=>`<button type="button" data-category="${escapeHTML(c)}" class="filter ${c===category?'active':''}" aria-pressed="${c===category}">${escapeHTML(c)}</button>`).join('');note.textContent=`${selected.length} course outline${selected.length===1?'':'s'}`;grid.innerHTML=selected.length?selected.map(card).join(''):'<p class="empty">No courses matched. Try a different search.</p>';filters.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;update()}))}el.addEventListener('input',update);update()}
+function readProgress(id){try{const val=JSON.parse(localStorage.getItem('sts-'+id)||'[]');return Array.isArray(val)?val.filter(Number.isInteger):[]}catch{return []}}
+function detail(c){const saved=readProgress(c.id);const pc=Math.round(c.lessons.filter((_,i)=>saved.includes(i)).length/c.lessons.length*100);return `<div class="wrap"><section class="detail"><a class="back" href="#/courses">← Back to courses</a><div class="detail-head"><div class="symbol">${c.icon}</div><span class="eyebrow">${escapeHTML(c.category)} · ${escapeHTML(c.level)} · ${c.lessons.length} TOPICS</span><h1>${escapeHTML(c.title)}</h1><p>${escapeHTML(c.description)}</p></div><div class="detail-layout"><div><section class="box"><h2>Course outline</h2><p>Check off topics as you complete them. This sample tracks progress in your browser.</p><div id="lessonList">${c.lessons.map((l,i)=>`<div class="lesson"><label><input type="checkbox" data-index="${i}" ${saved.includes(i)?'checked':''}><span>${String(i+1).padStart(2,'0')} · ${escapeHTML(l)}</span></label></div>`).join('')}</div></section><section class="box"><h2>How to learn</h2><p>Study the concepts, build a working lab, try a failure scenario and document your results.</p></section></div><aside><div class="box"><h2>Learning progress</h2><p id="progressLabel" aria-live="polite">${pc}% complete</p><div id="progressbar" class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${pc}%"></span></div><p>These are sample outlines, not hosted lessons or videos.</p><div class="btn-stack">${external('GitHub',GH,true)} ${external('YouTube',YT,true)}</div></div></aside></div></section></div>`}
+function attachProgress(id){document.querySelectorAll('#lessonList input').forEach(x=>x.addEventListener('change',()=>{const all=[...document.querySelectorAll('#lessonList input')],selected=all.filter(el=>el.checked).map(el=>Number(el.dataset.index)),percent=Math.round(selected.length/all.length*100);try{localStorage.setItem('sts-'+id,JSON.stringify(selected))}catch{}document.getElementById('progressLabel').textContent=percent+'% complete';const bar=document.getElementById('progressbar');bar.setAttribute('aria-valuenow',String(percent));bar.querySelector('span').style.width=percent+'%'}))}
+function roadmap(){return `<div class="wrap"><section class="section">${heading('YOUR LEARNING ROADMAP','From infrastructure<br>to intelligent systems.','A useful sequence of hands-on skills, starting with fundamentals and expanding into platform and AI engineering.')}<div class="learning-steps">${steps()}</div><div class="hero-actions">${btn('Explore all courses →','courses')}</div></section></div>`}
+function about(){return `<div class="wrap"><section class="content-page"><span class="eyebrow">ABOUT SYSTEMS THAT SHIP</span><h1 class="page-title">Built for people who want to understand, build and ship.</h1><p class="page-desc">Systems That Ship focuses on practical cloud-native infrastructure, troubleshooting, platform engineering and AI-enabled operations.</p><div class="box"><h2>Engineering beyond the demo</h2><p>Start with the architecture. Build working implementations. Test failures. Automate repeatable workflows. Explain the trade-offs so others can reproduce the outcome.</p><p>This is an original starter website inspired by the presentation style of a modern course platform. Replace example outlines with your published resources as they become available.</p></div>${external('Explore GitHub',GH)}</section></div>`}
+function contact(){return `<div class="wrap"><section class="content-page"><span class="eyebrow">STAY CONNECTED</span><h1 class="page-title">Let's build better systems.</h1><p class="page-desc">Find practical walkthroughs, projects and updates through the channels below.</p><div class="contact-row">${external('GitHub',GH)}${external('YouTube',YT,true)}${external('LinkedIn',LI,true)}</div></section></div>`}
+function notFound(){return `<div class="wrap notfound"><h1>Page not found</h1><p>That path doesn't exist.</p>${btn('Back home →','')}</div>`}
+function route(){const path=(location.hash||'#/').replace(/^#/,'').split('?')[0].replace(/\/$/,'')||'/';const parts=path.split('/').filter(Boolean);let c=null;if(parts[0]==='courses'&&parts[1])c=courses.find(item=>item.id===parts[1]);app.innerHTML=path==='/'?home():path==='/courses'?coursePage():parts[0]==='courses'&&c?detail(c):path==='/roadmap'?roadmap():path==='/about'?about():path==='/contact'?contact():notFound();document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href').slice(1)===(parts[0]?'/'+parts[0]:'/')));document.getElementById('nav-links').classList.remove('open');document.getElementById('menu-btn').setAttribute('aria-expanded','false');if(path==='/courses')initializeCatalog();if(c)attachProgress(c.id);window.scrollTo(0,0)}
+const modal=document.getElementById('search-modal'),quick=document.getElementById('quick-search'),quickResults=document.getElementById('quick-results');let restoreFocus=null;
+function closeSearch(){modal.hidden=true;document.body.style.overflow='';if(restoreFocus)restoreFocus.focus()}
+function updateQuick(){const query=quick.value.toLowerCase().trim();const matches=courses.filter(c=>[c.title,c.category,c.description].join(' ').toLowerCase().includes(query)).slice(0,7);quickResults.innerHTML=matches.length?matches.map(c=>`<a class="quick-item" href="#/courses/${c.id}"><span aria-hidden="true">${c.icon}</span><span>${escapeHTML(c.title)}<small>${escapeHTML(c.category)} · ${escapeHTML(c.level)}</small></span></a>`).join(''):'<p class="empty">No matching courses.</p>';quickResults.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeSearch))}
+function openSearch(){restoreFocus=document.activeElement;modal.hidden=false;document.body.style.overflow='hidden';quick.value='';updateQuick();quick.focus()}
+document.getElementById('search-trigger').addEventListener('click',openSearch);document.getElementById('close-search').addEventListener('click',closeSearch);modal.querySelector('[data-close]').addEventListener('click',closeSearch);quick.addEventListener('input',updateQuick);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeSearch();if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();modal.hidden?openSearch():closeSearch()}});document.getElementById('menu-btn').addEventListener('click',()=>{const open=document.getElementById('nav-links').classList.toggle('open');document.getElementById('menu-btn').setAttribute('aria-expanded',String(open))});document.getElementById('year').textContent=new Date().getFullYear();window.addEventListener('hashchange',route);route();
