@@ -36,7 +36,7 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 h1, h2, h3, .brand, .btn, nav a, .eyebrow { font-family: var(--sans); }
-main { min-height: 62vh; }
+main { min-height: 62vh; position: relative; z-index: 1; }
 
 .skip-link {
   position: absolute; left: 16px; top: -60px; z-index: 100;
@@ -45,6 +45,39 @@ main { min-height: 62vh; }
   transition: top .15s ease;
 }
 .skip-link:focus { top: 12px; color: var(--accent-ink); }
+
+/* ---------- Animated background: planets, orbits, stars ---------- */
+.planet-field { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.planet {
+  position: absolute; border-radius: 50%; opacity: .85;
+  background: radial-gradient(circle at 35% 35%, #ffffff, var(--mint) 55%, rgba(167, 228, 195, .12));
+  box-shadow: 0 0 18px rgba(167, 228, 195, .35);
+}
+.p1 { top: 14%; left: 5%; width: 9px; height: 9px; animation: planet-drift-a 26s ease-in-out infinite alternate; }
+.p2 { top: 24%; right: 9%; width: 5px; height: 5px; background: radial-gradient(circle at 35% 35%, #ffffff, #9a9a9a 60%, rgba(255,255,255,.05)); box-shadow: 0 0 10px rgba(255,255,255,.35); animation: planet-drift-b 32s ease-in-out infinite alternate; }
+.p3 { bottom: 16%; left: 11%; width: 13px; height: 13px; animation: planet-drift-c 38s ease-in-out infinite alternate; }
+.p3::after {
+  content: ""; position: absolute; inset: -6px -11px; border-radius: 50%;
+  border: 1px solid rgba(167, 228, 195, .45); transform: rotate(-18deg) scaleY(.45);
+}
+.p4 { top: 58%; right: 16%; width: 6px; height: 6px; animation: planet-drift-b 24s ease-in-out -8s infinite alternate; }
+.p5 { top: 42%; left: 2%; width: 4px; height: 4px; background: radial-gradient(circle at 35% 35%, #ffffff, #b9b9b9 60%, rgba(255,255,255,.05)); box-shadow: 0 0 8px rgba(255,255,255,.3); animation: planet-drift-a 30s ease-in-out -14s infinite alternate; }
+.orbit { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .07); }
+.orbit .planet { animation: none; box-shadow: 0 0 14px rgba(167, 228, 195, .5); }
+.o1 { top: 7%; right: 20%; width: 190px; height: 190px; animation: planet-orbit 70s linear infinite; }
+.o1 .op1 { top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; }
+.o2 { bottom: 9%; left: 3%; width: 120px; height: 120px; animation: planet-orbit-rev 48s linear infinite; }
+.o2 .op2 { top: -3px; left: 50%; width: 6px; height: 6px; margin-left: -3px; background: radial-gradient(circle at 35% 35%, #ffffff, #9a9a9a 60%, rgba(255,255,255,.05)); box-shadow: 0 0 10px rgba(255,255,255,.4); }
+.star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #ffffff; opacity: .5; animation: planet-twinkle 3.4s ease-in-out infinite; }
+.s1 { top: 9%; left: 32%; } .s2 { top: 18%; right: 32%; animation-delay: -1.2s; }
+.s3 { top: 34%; left: 14%; animation-delay: -2.1s; } .s4 { top: 47%; right: 6%; animation-delay: -.6s; }
+.s5 { bottom: 24%; right: 26%; animation-delay: -2.8s; } .s6 { bottom: 12%; left: 42%; animation-delay: -1.7s; }
+@keyframes planet-drift-a { from { transform: translateZ(0) scale(1); } to { transform: translate3d(-46px, 34px, 0) scale(1.12); } }
+@keyframes planet-drift-b { from { transform: translateZ(0) scale(1); } to { transform: translate3d(52px, -38px, 0) scale(1.15); } }
+@keyframes planet-drift-c { from { transform: translateZ(0) rotate(0); } to { transform: translate3d(-36px, 44px, 0) rotate(14deg); } }
+@keyframes planet-orbit { to { transform: rotate(360deg); } }
+@keyframes planet-orbit-rev { to { transform: rotate(-360deg); } }
+@keyframes planet-twinkle { 0%, 100% { opacity: .12; } 50% { opacity: .85; } }
 
 .wrap-wide { max-width: 1520px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
 .wrap { max-width: 1360px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
@@ -166,12 +199,22 @@ main { min-height: 62vh; }
 .highlights strong { color: var(--text); font: 700 19px var(--sans); white-space: nowrap; }
 .highlights span { color: var(--faint); font: 12px var(--sans); }
 
-.ticker { border-bottom: 1px solid #222; overflow: hidden; }
-.ticker-inner {
-  display: flex; gap: 28px; justify-content: center; align-items: center; flex-wrap: wrap;
-  padding: 20px 18px; color: #a8a8a8; font: 600 11px var(--sans); letter-spacing: .16em;
+/* Subjects ticker: seamless marquee scrolling left → right (two identical groups) */
+.ticker {
+  overflow: hidden; padding: 15px 0; border-bottom: 1px solid #222;
+  background: linear-gradient(90deg, #050505, #0d0d0d 50%, #050505);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
-.ticker b { color: var(--mint); font-size: 12px; }
+.ticker-inner { display: flex; width: max-content; animation: ticker-scroll 36s linear infinite; }
+.ticker:hover .ticker-inner { animation-play-state: paused; }
+.ticker-group { display: flex; }
+.ticker-item {
+  display: inline-flex; align-items: center; gap: 26px; padding-right: 26px; white-space: nowrap;
+  color: #cfcfcf; font: 600 10px/1 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+}
+.ticker-item i { color: var(--mint); font-style: normal; font-size: 9px; opacity: .85; }
+@keyframes ticker-scroll { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
 /* ---------- Course cards (invert to white on hover — signature) ---------- */
 .section-block { max-width: 1360px; margin: 0 auto; padding: 86px 24px 0; }
@@ -337,7 +380,7 @@ main { min-height: 62vh; }
 .notfound p { color: var(--muted); margin: 0 0 28px; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: #0b0b0b; border-top: 1px solid #242424; padding: 56px 24px 26px; }
+.site-footer { position: relative; z-index: 1; background: #0b0b0b; border-top: 1px solid #242424; padding: 56px 24px 26px; }
 .footer-main { display: grid; grid-template-columns: minmax(240px, 2fr) repeat(3, minmax(120px, 1fr)); gap: clamp(32px, 6vw, 84px); max-width: 1400px; margin: 0 auto; }
 .footer-brand-name { color: var(--text); text-decoration: none; font: 700 22px/1.2 var(--sans); letter-spacing: -.02em; }
 .footer-brand p { max-width: 38ch; margin: 14px 0 0; color: var(--faint); font: 14px/1.7 var(--sans); }
@@ -420,4 +463,8 @@ main { min-height: 62vh; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
   .reveal { opacity: 1; transform: none; }
+  .planet-field { display: none; }
+}
+@media (max-width: 560px) {
+  .o2 { display: none; }
 }

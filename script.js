@@ -103,7 +103,7 @@ function home() {
     <div><strong>Kubernetes → AI</strong><span>one practical path, end to end</span></div>
   </div>
 
-  <div class="ticker" aria-hidden="true"><div class="ticker-inner">${topics.map((t) => `${t} <b>✳</b>`).join(' ')}</div></div>
+  <div class="ticker" aria-hidden="true"><div class="ticker-inner">${[0, 1].map(() => `<div class="ticker-group">${topics.map((t) => `<span class="ticker-item">${t} <i>✳</i></span>`).join('')}</div>`).join('')}</div></div>
 
   <section class="section-block reveal">
     <div class="section-heading">
