@@ -1,0 +1,417 @@
+:root {
+  --background: #080d19;
+  --surface: #111a2c;
+  --border: #26344c;
+  --primary: #42a5ff;
+  --text: #f4f7ff;
+  --muted: #a6b2c8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 7%;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.github-btn {
+  padding: 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 60px;
+  min-height: 650px;
+  padding: 100px 7%;
+}
+
+.badge {
+  display: inline-block;
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(50px, 6vw, 88px);
+  line-height: 1.08;
+  letter-spacing: -3px;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 590px;
+  margin-top: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.primary-btn,
+.secondary-btn {
+  display: inline-block;
+  padding: 14px 25px;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.primary-btn {
+  background: var(--primary);
+  color: #06101f;
+}
+
+.primary-btn:hover {
+  background: #85c6ff;
+  transform: translateY(-3px);
+}
+
+.secondary-btn {
+  border: 1px solid var(--border);
+}
+
+.secondary-btn:hover {
+  border-color: var(--primary);
+}
+
+/* TERMINAL */
+
+.hero-card {
+  background: #0d1423;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 20px 80px #0005;
+}
+
+.terminal-header {
+  background: #1b263a;
+  padding: 15px;
+  color: #ff7878;
+  letter-spacing: 5px;
+}
+
+.terminal-header span {
+  color: var(--muted);
+  letter-spacing: 0;
+  margin-left: 15px;
+}
+
+.hero-card pre {
+  padding: 30px;
+  color: #73e3ae;
+  font-size: 14px;
+  overflow: auto;
+}
+
+/* TECHNOLOGIES */
+
+.technologies {
+  overflow: hidden;
+  padding: 24px;
+  background: #111a2c;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.tech-track {
+  text-align: center;
+  font-weight: bold;
+  color: var(--muted);
+  word-spacing: 12px;
+}
+
+/* SECTIONS */
+
+.section {
+  padding: 100px 7%;
+}
+
+.section-heading {
+  margin-bottom: 50px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  letter-spacing: 2px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.section-heading h2,
+.about-section h2 {
+  font-size: clamp(32px, 4vw, 50px);
+}
+
+.section-heading p,
+.about-section p {
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+/* SEARCH */
+
+#courseSearch {
+  width: 100%;
+  padding: 17px;
+  margin-bottom: 35px;
+  background: var(--surface);
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+#courseSearch:focus {
+  outline: 2px solid var(--primary);
+}
+
+/* COURSES */
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.course-card {
+  background: var(--surface);
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  transition: 0.3s;
+}
+
+.course-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--primary);
+}
+
+.course-number {
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.course-icon {
+  font-size: 35px;
+  margin: 25px 0;
+}
+
+.course-card h3 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.course-card p {
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.course-link {
+  color: var(--primary);
+  font-weight: bold;
+}
+
+.empty-state {
+  color: var(--muted);
+}
+
+/* ROADMAP */
+
+.roadmap-section {
+  background: #0d1423;
+}
+
+.roadmap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.roadmap-card {
+  border-top: 2px solid var(--primary);
+  padding: 30px;
+  background: var(--surface);
+  border-radius: 10px;
+}
+
+.roadmap-card span {
+  font-size: 40px;
+  color: var(--primary);
+}
+
+.roadmap-card h3 {
+  margin: 20px 0;
+}
+
+.roadmap-card p {
+  color: var(--muted);
+}
+
+/* ABOUT */
+
+.about-section {
+  max-width: 950px;
+}
+
+.about-section .primary-btn {
+  margin-top: 30px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 60px 20px;
+  border-top: 1px solid var(--border);
+}
+
+footer p {
+  color: var(--muted);
+  margin: 15px 0;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  color: var(--primary);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 70px;
+  }
+
+  .course-grid,
+  .roadmap-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .navbar {
+    flex-wrap: wrap;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .github-btn {
+    display: none;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    padding-top: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    padding: 60px 7%;
+  }
+
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+
+  .course-grid,
+  .roadmap-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 70px 7%;
+  }
+
+}
