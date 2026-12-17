@@ -97,8 +97,8 @@ function home() {
     <aside class="roadmap-card" aria-label="Learning roadmap">
       <div class="roadmap-head"><span>THE LEARNING ROADMAP</span><span class="roadmap-mark" aria-hidden="true">✳</span></div>
       <div class="roadmap-step"><span class="roadmap-number">01</span><div><strong>Cloud foundations</strong><span>Linux, Docker, Kubernetes and infrastructure</span></div><span class="roadmap-state">AVAILABLE</span></div>
-      <div class="roadmap-step"><span class="roadmap-number">02</span><div><strong>Automated delivery</strong><span>GitOps, Terraform and platform engineering</span></div><span class="roadmap-state">AVAILABLE</span></div>
-      <div class="roadmap-step roadmap-next"><span class="roadmap-number">03</span><div><strong>Intelligent systems</strong><span>AI agents, MCP and production operations</span></div><span class="roadmap-state">UP NEXT</span></div>
+      <div class="roadmap-step roadmap-next"><span class="roadmap-number">02</span><div><strong>Automated delivery</strong><span>GitOps, Terraform and platform engineering</span></div><span class="roadmap-state">UP NEXT</span></div>
+      <div class="roadmap-step"><span class="roadmap-number">03</span><div><strong>Intelligent systems</strong><span>AI agents, MCP and production operations</span></div><span class="roadmap-state">COMING SOON</span></div>
       <p class="roadmap-foot">Learn the foundations. Build toward what&rsquo;s next.</p>
     </aside>
   </section>
