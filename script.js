@@ -283,14 +283,17 @@ function dockerRoadmapArticle() {
       ${statusBadge(dc)}
       <p class="side-group-label">Orientation</p>
       <nav class="side-links">
-        <a class="side-link active" href="#/${dc.roadmapPage}" aria-current="page">Course Roadmap</a>
-        <a class="side-link" href="#/courses/docker">Course Outline</a>
+        <a class="side-link active" href="#/courses/docker/00-orientation/00-roadmap" aria-current="page">Roadmap</a>
+        <a class="side-link" href="#/courses/docker/00-orientation/01-introduction">Introduction: Why Docker</a>
+        <a class="side-link" href="#/courses/docker/00-orientation/02-installing-docker">Installing Docker</a>
+        <a class="side-link" href="#/courses/docker/00-orientation/03-docker-vs-vms">Docker vs VMs</a>
       </nav>
       <p class="side-group-label">Episodes</p>
       <nav class="side-links">
         ${dc.lessons.map((l, i) => `<a class="side-link side-episode${i < avail ? '' : ' planned'}" href="#/courses/docker"><span class="side-ep-no">${pad(i + 1)}</span><span>${escapeHTML(l)}</span><span class="side-ep-state">${i < avail ? 'Available' : 'Planned'}</span></a>`).join('')}
       </nav>
       <div class="side-external">
+        <a href="#/courses/docker">← Course Outline</a>
         <a href="${dc.playlist}" target="_blank" rel="noopener noreferrer">YouTube Playlist ↗</a>
         <a href="${dc.repo}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
       </div>
@@ -424,7 +427,258 @@ docker compose up   # app + database, networked, one command</code></pre>
 
       <nav class="article-nav" aria-label="Lesson navigation">
         <a class="article-nav-card" href="#/courses/docker"><span>← Previous</span><strong>Docker Course Outline</strong></a>
-        <a class="article-nav-card next" href="${dc.playlist}" target="_blank" rel="noopener noreferrer"><span>Next · YouTube ↗</span><strong>Episode 01: Introduction to Docker</strong></a>
+        <a class="article-nav-card next" href="#/courses/docker/00-orientation/01-introduction"><span>Next →</span><strong>Introduction: Why Docker</strong></a>
+      </nav>
+    </article>
+
+    <aside class="article-toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <nav>${tocLinks}</nav>
+    </aside>
+  </div>`;
+}
+
+/* Orientation lesson pages (01 Introduction, 02 Installing, 03 Docker vs VMs) */
+const ORIENTATION_ORDER = ['00-roadmap', '01-introduction', '02-installing-docker', '03-docker-vs-vms'];
+const ORIENTATION_LABELS = {
+  '00-roadmap': 'Roadmap',
+  '01-introduction': 'Introduction: Why Docker',
+  '02-installing-docker': 'Installing Docker',
+  '03-docker-vs-vms': 'Docker vs VMs',
+};
+function orientationArticlePage(slug) {
+  const dc = courses.find((c) => c.id === 'docker');
+  const avail = availableCount(dc);
+  const codeBlock = (title, code) => `
+        <div class="article-code">
+          <div class="article-code-head"><span>${title}</span><button type="button" class="code-copy">Copy code</button></div>
+          <pre><code>${code}</code></pre>
+        </div>`;
+  const pages = {
+    '01-introduction': {
+      title: 'Introduction: Why Docker?',
+      toc: [['problem', 'The problem Docker solves'], ['answers', 'How Docker answers each failure'], ['what', 'What Docker actually does'], ['one-line', 'Why it exists (the one-line version)'], ['payoff', 'Production-style payoff'], ['when', "When you'll feel the benefit most"], ['practice', 'Practice']],
+      body: `
+        <h1 id="overview">Introduction: Why Docker?</h1>
+        <p class="article-lead">Docker packages your application with everything it needs to run — code, runtime, libraries and configuration — so it behaves the same on your laptop, a teammate&rsquo;s laptop and the production server. That single idea removes a whole category of &ldquo;works on my machine&rdquo; bugs.</p>
+        <h2 id="problem">The problem Docker solves</h2>
+        <p>Without containers, the environment becomes part of the application — and environments drift. The failures are familiar:</p>
+        <ul>
+          <li><strong>Different runtime versions.</strong> You develop on a newer runtime; the server still has an older one, and a language feature breaks in production.</li>
+          <li><strong>Missing system dependencies.</strong> Your app runs because a system library happens to be installed locally; the server never had it.</li>
+          <li><strong>Conflicting setups between apps.</strong> One project needs database version 14, another needs 16 — but a bare server usually gets one &ldquo;the system&rdquo; install.</li>
+          <li><strong>Environment drift.</strong> Months of local installs, manual tweaks and leftover files mean a fresh machine can never reproduce your setup from memory.</li>
+        </ul>
+        <h2 id="answers">How Docker answers each failure</h2>
+        <ul>
+          <li><strong>Version pinned:</strong> the base image fixes the exact runtime version your app was built with.</li>
+          <li><strong>Dependencies declared:</strong> everything the app needs is listed in a committed Dockerfile and installed during the image build, not by hand.</li>
+          <li><strong>One environment per app:</strong> each container carries its own libraries and versions, so two apps never fight over the host.</li>
+          <li><strong>Reproducible anywhere:</strong> the same image produces the same environment on any machine that can run Docker.</li>
+        </ul>
+        <h2 id="what">What Docker actually does</h2>
+        <p>Docker builds an <strong>image</strong> — a packaged, read-only template containing your app and everything it needs — and runs it as a <strong>container</strong>. The same image starts identically everywhere, because the environment travels with the application instead of depending on whatever happens to be installed on that host.</p>
+        <p>Under the hood, Linux features do the isolation: <strong>namespaces</strong> give each container its own view of files, processes and networking, while <strong>cgroups</strong> cap how much CPU and memory it can consume. You do not need to master either to use Docker well — but knowing they exist explains why containers feel like lightweight machines.</p>
+        <h2 id="one-line">Why it exists (the one-line version)</h2>
+        <p class="article-callout">Docker packages your environment together with your app, so it runs the same — everywhere.</p>
+        <h2 id="payoff">Production-style payoff</h2>
+        <p>Because the environment is declared in code, building and running become mechanical. A minimal example:</p>
+        ${codeBlock('Dockerfile', `FROM node:20-alpine
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY . .
+EXPOSE 3000
+CMD ["node", "server.js"]`)}
+        ${codeBlock('Build and run', `docker build -t myapp:1.0.0 .
+docker run -p 3000:3000 myapp:1.0.0`)}
+        <p>The tag (<code>1.0.0</code>) versions the whole environment — app and dependencies together — so &ldquo;which build is in production?&rdquo; always has a precise answer.</p>
+        <h2 id="when">When you&rsquo;ll feel the benefit most</h2>
+        <ul>
+          <li><strong>Reproducing someone else&rsquo;s bug</strong> — run their exact image and version, not a reconstruction.</li>
+          <li><strong>Multi-service projects</strong> — an API, a database and a cache, each in its own container with its own setup.</li>
+          <li><strong>CI pipelines</strong> — install once into an image, then run the same tests anywhere.</li>
+          <li><strong>Onboarding</strong> — a new teammate clones the repo and runs one command instead of a week of setup.</li>
+        </ul>
+        <h2 id="practice">Practice</h2>
+        <ul>
+          <li>Think about your last deployment or team project: list three environment-drift problems you faced. Keep the list — Episode 03 (Dockerfile) is how you prevent them.</li>
+          <li>If Docker is installed, run <code>docker run --rm hello-world</code> and confirm it prints a success message.</li>
+        </ul>`,
+    },
+    '02-installing-docker': {
+      title: 'Installing Docker',
+      toc: [['verify', 'Verify first'], ['windows', 'Windows: Docker Desktop + WSL 2'], ['linux', 'Linux: Docker Engine'], ['macos', 'macOS'], ['low-ram', 'Low-RAM machines'], ['problems', 'Common first-run problems'], ['practice', 'Practice']],
+      body: `
+        <h1 id="overview">Installing Docker</h1>
+        <p class="article-lead">Docker runs natively on Linux. On Windows and macOS it runs inside a small Linux environment (WSL 2 on Windows, a lightweight virtual machine on macOS), because containers need a Linux kernel. Pick your platform below, verify with one command, and you are set.</p>
+        <h2 id="verify">Verify first</h2>
+        <p>If Docker is already installed, two commands prove the client and the engine both work:</p>
+        ${codeBlock('Terminal', `docker --version
+docker info`)}
+        <p><code>docker --version</code> shows the CLI (client); <code>docker info</code> talks to the engine (server). A third check downloads and runs a tiny test container:</p>
+        ${codeBlock('Terminal', `docker run --rm hello-world`)}
+        <p>If that prints a friendly &ldquo;Hello from Docker!&rdquo; message, you are ready for Episode 01.</p>
+        <h2 id="windows">Windows: Docker Desktop + WSL 2 (recommended)</h2>
+        <ul>
+          <li><strong>Update WSL 2</strong> so the Linux kernel under Docker Desktop is current:</li>
+        </ul>
+        ${codeBlock('PowerShell', `wsl --update
+wsl --set-default-version 2`)}
+        <ul>
+          <li><strong>Install Docker Desktop</strong> from docker.com and choose the WSL 2 backend during setup.</li>
+          <li><strong>Start Docker Desktop</strong> and leave it running — in this mode the engine lives inside Docker Desktop, not as a Windows service.</li>
+          <li><strong>Use your WSL distribution&rsquo;s terminal</strong> (Ubuntu/Debian on WSL) or PowerShell — both reach the same engine.</li>
+          <li><strong>Keep project files inside the WSL filesystem</strong> (for example <code>~/projects</code> in Ubuntu). Bind mounts crossing between Windows paths and Linux are noticeably slower.</li>
+        </ul>
+        <h2 id="linux">Linux: Docker Engine</h2>
+        <p>On Linux there is no virtual machine layer — the engine uses your real kernel. The current Docker Engine install on Ubuntu/Debian:</p>
+        ${codeBlock('Terminal', `sudo apt-get update
+sudo apt-get install ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+# add Docker's apt repository, then:
+sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin`)}
+        <p>Exact repository steps are documented per distribution at docs.docker.com — the shape above stays the same: add the key, add the repo, install the packages.</p>
+        <h2 id="macos">macOS</h2>
+        <ul>
+          <li>Install <strong>Docker Desktop for Mac</strong> — choose the Apple silicon build on M-series machines, the Intel build on older Macs.</li>
+          <li>Start Docker Desktop, wait for the whale icon to settle, then verify with <code>docker run --rm hello-world</code>.</li>
+          <li>Containers run inside Docker Desktop&rsquo;s lightweight Linux VM; published ports (for example <code>localhost:3000</code>) are reachable from your browser automatically.</li>
+        </ul>
+        <h2 id="low-ram">Low-RAM machines</h2>
+        <ul>
+          <li>Cap the VM&rsquo;s resources: Docker Desktop → Settings → Resources. <strong>2 GB works for learning</strong>; 4 GB is comfortable.</li>
+          <li>On Linux there is no VM overhead — the engine uses your real kernel, so even a 2 GB machine is fine.</li>
+          <li>Tight on memory? Stop containers you are not using, prune old images regularly (<code>docker system prune</code>), and close heavy background apps.</li>
+        </ul>
+        <h2 id="problems">Common first-run problems</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Problem</th><th>Meaning</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>Cannot connect to the Docker daemon</td><td>The CLI cannot reach the engine</td><td>Start Docker Desktop, or <code>sudo systemctl start docker</code> on Linux</td></tr>
+            <tr><td>permission denied … docker.sock</td><td>Your user is not in the docker group</td><td><code>sudo usermod -aG docker $USER</code>, then log out and back in</td></tr>
+            <tr><td>WSL 2 installation is incomplete</td><td>The WSL 2 kernel is stale</td><td><code>wsl --update</code>, then restart Docker Desktop</td></tr>
+            <tr><td>port is already allocated</td><td>Something on the host already uses that port</td><td>Publish a different host port, e.g. <code>-p 8080:80</code></td></tr>
+          </tbody>
+        </table></div>
+        <h2 id="practice">Practice</h2>
+        <ul>
+          <li>Run <code>docker run --rm hello-world</code> and read its printed explanation end to end — it describes exactly what just happened.</li>
+          <li>Run <code>docker version</code> and note the client and server lines: the client is the CLI binary you type; the server is the engine doing the work.</li>
+        </ul>`,
+    },
+    '03-docker-vs-vms': {
+      title: 'Docker vs VMs',
+      toc: [['core', 'The core difference'], ['matters', 'Why it matters in practice'], ['windows', 'Where Windows fits'], ['comparison', 'A concrete comparison'], ['vocabulary', 'Vocabulary that sticks'], ['practice', 'Practice']],
+      body: `
+        <h1 id="overview">Docker vs VMs</h1>
+        <p class="article-lead">Docker containers and virtual machines both give you isolated, reproducible environments. The difference is the level at which the isolation is created — and that one architectural decision explains nearly every practical difference you will feel.</p>
+        <h2 id="core">The core difference</h2>
+        <ul>
+          <li>A <strong>virtual machine</strong> virtualizes hardware. A hypervisor presents virtual CPUs, memory and disks, and each guest boots its <strong>own operating-system kernel</strong>.</li>
+          <li>A <strong>container</strong> shares the host kernel and isolates only the userland: its filesystem view, process list and network interfaces (Linux namespaces), with resource limits from cgroups.</li>
+        </ul>
+        ${codeBlock('Where the isolation happens', `Virtual machine                     Container
++---------------------------+    +---------------------------+
+| App A          | App B    |    | App A          | App B    |
+| Guest OS (own kernel)     |    | Binaries + libraries only |
++---------------------------+    +---------------------------+
+| Hypervisor                |    | Docker Engine             |
++---------------------------+    +---------------------------+
+| Host OS + host kernel     |    | Host OS + host kernel     |
++---------------------------+    +---------------------------+`)}
+        <h2 id="matters">Why it matters in practice</h2>
+        <ul>
+          <li><strong>Start-up:</strong> a VM boots an entire operating system; a container just starts a process — typically under a second.</li>
+          <li><strong>Size:</strong> a VM image carries a full guest OS (gigabytes); a container image carries only the app and its libraries (megabytes).</li>
+          <li><strong>Density:</strong> dozens of VMs per server is normal; hundreds of containers on the same hardware is unremarkable.</li>
+        </ul>
+        <h2 id="windows">Where Windows fits</h2>
+        <p>Linux containers need a Linux kernel. On a Windows machine that means a Linux environment underneath — WSL 2 or Docker Desktop&rsquo;s VM provides it. Windows containers do exist (for Windows workloads), but the Linux ecosystem is where Docker tooling, images and tutorials concentrate.</p>
+        <p>In production the two usually combine: cloud servers are often VMs, and Docker (or Kubernetes) runs containers on top of them. They solve different layers, not competing ones.</p>
+        <h2 id="comparison">A concrete comparison</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Aspect</th><th>VM</th><th>Container</th></tr></thead>
+          <tbody>
+            <tr><td>Boot time</td><td>10s–60s</td><td>Under 1s — it is a process</td></tr>
+            <tr><td>Memory footprint</td><td>GBs (full guest OS)</td><td>MBs (app + dependencies)</td></tr>
+            <tr><td>Density on one server</td><td>Tens</td><td>Hundreds</td></tr>
+            <tr><td>Image size</td><td>GBs</td><td>MBs to a few hundred MBs</td></tr>
+            <tr><td>Isolation strength</td><td>Very strong (separate kernel)</td><td>Strong, shared kernel</td></tr>
+            <tr><td>OS flexibility</td><td>Any guest OS</td><td>Linux images on a Linux kernel</td></tr>
+          </tbody>
+        </table></div>
+        <h2 id="vocabulary">Vocabulary that sticks</h2>
+        <ul>
+          <li><strong>Image</strong> — a read-only template built from layers; like a snapshot of a tuned machine, shared efficiently.</li>
+          <li><strong>Container</strong> — a running instance of an image; like the booted machine, minus the kernel.</li>
+          <li><strong>Engine</strong> — the daemon that builds and runs containers on a host.</li>
+          <li><strong>Registry</strong> — a repository for images you push to and pull from (Docker Hub, GHCR, or a private one).</li>
+        </ul>
+        <h2 id="practice">Practice</h2>
+        <ul>
+          <li>Time a VM boot on your machine (or recall one), then time <code>docker run --rm hello-world</code>. Note the orders of magnitude apart.</li>
+          <li>Compare kernels: run <code>uname -a</code> on the host and inside a container with <code>docker run --rm alpine uname -a</code> — same kernel version, different userland.</li>
+        </ul>`,
+    },
+  };
+  const page = pages[slug];
+  const idx = ORIENTATION_ORDER.indexOf(slug);
+  const tocLinks = page.toc.map(([id, label]) => `<a href="#" data-scroll-to="${id}">${label}</a>`).join('');
+  const prev = idx > 0
+    ? { href: `#/courses/docker/00-orientation/${ORIENTATION_ORDER[idx - 1]}`, label: ORIENTATION_LABELS[ORIENTATION_ORDER[idx - 1]], kicker: '← Previous' }
+    : { href: '#/courses/docker', label: 'Docker Course Outline', kicker: '← Previous' };
+  const next = idx < ORIENTATION_ORDER.length - 1
+    ? { href: `#/courses/docker/00-orientation/${ORIENTATION_ORDER[idx + 1]}`, label: ORIENTATION_LABELS[ORIENTATION_ORDER[idx + 1]], kicker: 'Next →' }
+    : { href: dc.playlist, label: 'Episode 01: Introduction to Docker', kicker: 'Next · YouTube ↗', external: true };
+  return `
+  <div class="article-shell">
+    <aside class="article-side" aria-label="Docker for Engineers course navigation">
+      <h2 class="side-title">Docker for Engineers</h2>
+      ${statusBadge(dc)}
+      <p class="side-group-label">Orientation</p>
+      <nav class="side-links">
+        ${ORIENTATION_ORDER.map((s) => `<a class="side-link${s === slug ? ' active' : ''}" href="#/courses/docker/00-orientation/${s}"${s === slug ? ' aria-current="page"' : ''}>${ORIENTATION_LABELS[s]}</a>`).join('')}
+      </nav>
+      <p class="side-group-label">Episodes</p>
+      <nav class="side-links">
+        ${dc.lessons.map((l, i) => `<a class="side-link side-episode${i < avail ? '' : ' planned'}" href="#/courses/docker"><span class="side-ep-no">${pad(i + 1)}</span><span>${escapeHTML(l)}</span><span class="side-ep-state">${i < avail ? 'Available' : 'Planned'}</span></a>`).join('')}
+      </nav>
+      <div class="side-external">
+        <a href="#/courses/docker">← Course Outline</a>
+        <a href="${dc.playlist}" target="_blank" rel="noopener noreferrer">YouTube Playlist ↗</a>
+        <a href="${dc.repo}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+      </div>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-topbar">
+        <span class="article-crumb">Docker · Orientation</span>
+        <button type="button" class="copy-md-btn" id="copy-md-btn">⧉ Copy Markdown</button>
+      </div>
+      <details class="article-toc-mobile">
+        <summary>On this page</summary>
+        <nav aria-label="On this page">${tocLinks}</nav>
+      </details>
+      <div class="article-body" id="docker-article">
+        ${page.body}
+      </div>
+
+      <div class="article-cta">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Keep learning</p>
+          <h2>Watch it, build it, ship it.</h2>
+          <p>Follow the full Docker for Engineers playlist on YouTube and grab the code from GitHub.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="${dc.playlist}" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>
+          <a class="text-link" href="${dc.repo}" target="_blank" rel="noopener noreferrer">Get the code <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="Lesson navigation">
+        <a class="article-nav-card" href="${prev.href}"><span>${prev.kicker}</span><strong>${prev.label}</strong></a>
+        <a class="article-nav-card next" href="${next.href}"${next.external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${next.kicker}</span><strong>${next.label}</strong></a>
       </nav>
     </article>
 
@@ -585,9 +839,17 @@ function route() {
   const path = (location.hash || '#/').replace(/^#/, '').split('?')[0].replace(/\/$/, '') || '/';
   const parts = path.split('/').filter(Boolean);
   const current = parts[0] === 'courses' && parts[1] ? courses.find((c) => c.id === parts[1]) : null;
-  const isDockerRoadmap = path === '/courses/docker/00-orientation/00-roadmap';
+  const orientationSlug = parts[0] === 'courses' && parts[1] === 'docker' && parts[2] === '00-orientation' ? parts[3] : null;
+  const isDockerRoadmap = orientationSlug === '00-roadmap';
+  const isDockerOrientation = !!orientationSlug && ORIENTATION_ORDER.includes(orientationSlug);
+  const orientationMeta = {
+    '01-introduction': ['Introduction: Why Docker', 'Why Docker exists: packaging your app with its environment so it runs the same everywhere — no more "works on my machine".'],
+    '02-installing-docker': ['Installing Docker', 'Install Docker on Windows (WSL 2 + Docker Desktop), Linux and macOS, verify with hello-world, and fix common first-run problems.'],
+    '03-docker-vs-vms': ['Docker vs VMs', 'Containers vs virtual machines: the kernel-level difference that explains boot time, size, density and isolation.'],
+  };
 
   if (isDockerRoadmap) app.innerHTML = dockerRoadmapArticle();
+  else if (isDockerOrientation) app.innerHTML = orientationArticlePage(orientationSlug);
   else if (path === '/') app.innerHTML = home();
   else if (path === '/courses') app.innerHTML = coursesPage();
   else if (parts[0] === 'courses' && current) app.innerHTML = detail(current);
@@ -607,6 +869,7 @@ function route() {
   const brand = 'Systems That Ship';
   const pageMeta = path === '/' ? ['From Kubernetes to AI', 'Practical, project-led learning from Kubernetes and cloud-native platforms to GitOps, platform engineering and AI.']
     : path === '/courses' ? ['Courses', 'Browse Systems That Ship course outlines: Docker, Kubernetes, GitOps, cloud, platform engineering and AI agents.']
+    : orientationMeta[orientationSlug] ? orientationMeta[orientationSlug]
     : isDockerRoadmap ? ['Docker for Engineers: Course Roadmap', 'The complete Docker for Engineers learning roadmap — from your first container to Docker Compose, with episodes, prerequisites and learning outcomes.']
     : current ? [`${current.title}`, `${current.description} ${current.lessons.length} topics, hands-on and production-minded.`]
     : path === '/roadmap' ? ['Roadmap', 'The Systems That Ship learning roadmap: foundations, automated delivery, then intelligent AI systems.']
@@ -618,8 +881,8 @@ function route() {
   if (descEl) descEl.setAttribute('content', pageMeta[1]);
 
   if (path === '/courses') initializeCatalog();
-  if (isDockerRoadmap) initArticle();
-  if (current && !isDockerRoadmap) attachProgress(current.id);
+  if (isDockerRoadmap || isDockerOrientation) initArticle();
+  if (current && !isDockerRoadmap && !isDockerOrientation) attachProgress(current.id);
 
   /* Scroll reveal */
   const reveals = document.querySelectorAll('.reveal');
