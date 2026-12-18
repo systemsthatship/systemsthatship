@@ -226,7 +226,7 @@ function detail(c) {
           <p><a class="text-link" href="#/courses/${c.id}/00-orientation/00-roadmap">Read the course roadmap article <span aria-hidden="true">→</span></a></p>
           <div id="lessonList">${c.lessons.map((l, i) => {
             const planned = i >= avail;
-            const lesHref = (allCourseLessons(c).find((x) => x.no === pad(i + 1)) || {}).href;
+            const lesHref = (allCourseLessons(c).find((x) => x.title === l || slugify(x.title) === slugify(l)) || {}).href;
             const titleHtml = lesHref ? `<a class="lesson-link" href="${lesHref}">${escapeHTML(l)}</a>` : escapeHTML(l);
             return `
             <div class="lesson${planned ? ' planned' : ''}"><label><input type="checkbox" data-index="${i}" ${planned ? 'disabled' : saved.includes(i) ? 'checked' : ''}><span>${pad(i + 1)} · ${titleHtml}</span>${planned ? '<span class="lesson-status">Planned</span>' : ''}</label></div>`;
@@ -690,10 +690,11 @@ function courseRoadmapArticle(c) {
   const partSections = courseSections(c).slice(1);
   const partNames = partSections.map((s) => s.name);
   const chunks = partSections.map((s) => s.lessons.map((l) => l.title)).filter((g) => g.length);
+  const manyLessons = allCourseLessons(c).length > 12;
   const toc = [['prerequisites', 'Prerequisites']];
   chunks.forEach((g, pi) => {
     toc.push([`part-${pi + 1}`, partNames[pi]]);
-    g.forEach((lesson) => {
+    if (!manyLessons) g.forEach((lesson) => {
       const n = c.lessons.indexOf(lesson) + 1;
       toc.push([`lesson-${n}`, `${n}. ${lesson}`]);
     });
@@ -714,7 +715,11 @@ function courseRoadmapArticle(c) {
   chunks.forEach((group, pi) => {
     body += `
         <hr>
-        <h2 id="part-${pi + 1}">${partNames[pi]}</h2>`;
+        <h2 id="part-${pi + 1}">${escapeHTML(partNames[pi])}</h2>`;
+    if (manyLessons) {
+      body += `<ul>${partSections[pi].lessons.map((l) => `<li><a class="lesson-link" href="${l.href}">${escapeHTML(l.title)}</a></li>`).join('')}</ul>`;
+      return;
+    }
     group.forEach((lesson) => {
       const n = c.lessons.indexOf(lesson) + 1;
       body += `
@@ -805,6 +810,11 @@ function courseSections(c) {
   const ep = (i, sec) => ({ slug: `${pad(i + 1)}-${slugify(L[i])}`, title: L[i], href: `#/courses/${c.id}/${sec}/${pad(i + 1)}-${slugify(L[i])}`, no: pad(i + 1), state: state(i) });
   const roadmap = { slug: '00-roadmap', title: 'Roadmap', href: `#/courses/${c.id}/00-orientation/00-roadmap` };
   if (c.id === 'docker') {
+    const cat = (window.SITE_CATALOG || {})[c.id];
+    const catSections = cat ? cat.filter((s) => s.slug !== '00-orientation').map((s) => ({
+      slug: s.slug, name: s.title,
+      lessons: s.lessons.map((l) => ({ slug: l.slug, title: l.title, href: `#/courses/docker/${s.slug}/${l.slug}`, no: l.no, state: 'Available' })),
+    })) : null;
     return [
       { slug: '00-orientation', name: 'Orientation', lessons: [
         roadmap,
@@ -812,10 +822,12 @@ function courseSections(c) {
         { slug: '02-installing-docker', title: 'Installing Docker', href: '#/courses/docker/00-orientation/02-installing-docker' },
         { slug: '03-docker-vs-vms', title: 'Docker vs VMs', href: '#/courses/docker/00-orientation/03-docker-vs-vms' },
       ] },
-      { slug: '01-foundations', name: 'Foundations', lessons: [ep(0, '01-foundations'), ep(1, '01-foundations')] },
-      { slug: '02-building-images', name: 'Building Images', lessons: [ep(2, '02-building-images')] },
-      { slug: '03-data-and-networking', name: 'Data & Networking', lessons: [ep(3, '03-data-and-networking'), ep(4, '03-data-and-networking')] },
-      { slug: '04-compose-projects', name: 'Compose & Projects', lessons: [ep(5, '04-compose-projects'), ep(6, '04-compose-projects'), ep(7, '04-compose-projects')] },
+      ...(catSections && catSections.length ? catSections : [
+        { slug: '01-foundations', name: 'Foundations', lessons: [ep(0, '01-foundations'), ep(1, '01-foundations')] },
+        { slug: '02-building-images', name: 'Building Images', lessons: [ep(2, '02-building-images')] },
+        { slug: '03-data-and-networking', name: 'Data & Networking', lessons: [ep(3, '03-data-and-networking'), ep(4, '03-data-and-networking')] },
+        { slug: '04-compose-projects', name: 'Compose & Projects', lessons: [ep(5, '04-compose-projects'), ep(6, '04-compose-projects'), ep(7, '04-compose-projects')] },
+      ]),
     ];
   }
   if (c.id === 'langchain') {
@@ -827,6 +839,16 @@ function courseSections(c) {
       { slug: '03-knowledge-rag', name: 'Stage 3: Knowledge (RAG)', lessons: [lc(6, '03-knowledge-rag', '07-what-is-rag'), lc(7, '03-knowledge-rag', '08-rag-implementation')] },
       { slug: '04-production-agents', name: 'Stage 4: Production Agents', lessons: [lc(8, '04-production-agents', '09-langchain-agent'), lc(9, '04-production-agents', '10-middleware'), lc(10, '04-production-agents', '11-guardrails'), lc(11, '04-production-agents', '12-memory'), lc(12, '04-production-agents', '13-runtime')] },
       { slug: '05-context-integrations', name: 'Stage 5: Agent Context & Integrations', lessons: [lc(13, '05-context-integrations', '14-context-engineering'), lc(14, '05-context-integrations', '15-mcp-overview'), lc(15, '05-context-integrations', '16-mcp-tools'), lc(16, '05-context-integrations', '17-mcp-connections'), lc(17, '05-context-integrations', '18-mcp-auth')] },
+    ];
+  }
+  const catGeneric = (window.SITE_CATALOG || {})[c.id];
+  if (catGeneric && catGeneric.length) {
+    return [
+      { slug: '00-orientation', name: 'Orientation', lessons: [roadmap] },
+      ...catGeneric.map((s) => ({
+        slug: s.slug, name: s.title,
+        lessons: s.lessons.map((l) => ({ slug: l.slug, title: l.title, href: `#/courses/${c.id}/${s.slug}/${l.slug}`, no: l.no, state: 'Private' })),
+      })),
     ];
   }
   const generic = [
