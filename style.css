@@ -339,6 +339,8 @@ main { min-height: 62vh; position: relative; z-index: 1; }
 .lesson label { display: flex; gap: 14px; cursor: pointer; align-items: center; font-size: 14px; }
 .lesson label:hover { color: var(--mint); }
 .lesson input { accent-color: var(--mint); width: 17px; height: 17px; flex: none; }
+.lesson-link { color: inherit; text-decoration: none; }
+.lesson-link:hover { color: var(--mint); text-decoration: underline; text-underline-offset: 3px; }
 .lesson.planned label { color: #8c8c8c; cursor: not-allowed; }
 .lesson.planned input { opacity: .35; }
 .lesson-status {

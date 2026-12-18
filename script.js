@@ -20,7 +20,7 @@ const courses = [
   { id: 'mlops', title: 'MLOps & Model Serving', icon: '🧪', category: 'MLOps', level: 'Advanced', prereq: 'Comfortable with Python and basic machine-learning concepts (training a model is enough).', project: 'an end-to-end ML pipeline that trains, versions, serves and monitors a model', description: 'Take models from experiments to reliable production services with tracking, versioning and monitoring.', lessons: ['MLOps Foundations', 'Experiment Tracking', 'Data & Model Versioning', 'Model Packaging & Serving APIs', 'CI/CD for ML Systems', 'Monitoring & Drift', 'Deployment Strategies'] },
   { id: 'react', title: 'React for Engineers', icon: '⚛️', category: 'Frontend', level: 'Beginner', prereq: 'Basic JavaScript and HTML/CSS — no framework experience required.', project: 'a small single-page app with routing, data fetching, forms and tests', description: 'Build modern, component-driven user interfaces with React, hooks and tooling engineers actually use.', lessons: ['React Foundations', 'Components, Props & State', 'Hooks in Depth', 'Routing & Data Fetching', 'Forms & Validation', 'Styling & Component Libraries', 'Testing & Deployment'] },
   { id: 'ai-automation', title: 'AI Automation Workflows', icon: '🤖', category: 'AI', level: 'Intermediate', prereq: 'Basic programming in any language and a developer API key for an AI model provider.', project: 'an automated workflow that receives, enriches and files incoming work using AI', description: 'Connect AI models to real tools and data to automate multi-step business workflows.', lessons: ['Automation Foundations', 'Working with AI Model APIs', 'Prompt Design for Automation', 'Connecting Apps & APIs', 'Building Automated Workflows', 'Error Handling & Human Review', 'Deploying Automations'] },
-  { id: 'langchain', title: 'LangChain Applications', icon: '🦜', category: 'AI', level: 'Advanced', prereq: 'Intermediate Python and familiarity with LLM APIs.', project: 'a document question-answering assistant built with LangChain and RAG', description: 'Build LLM-powered applications with chains, retrieval, tools and evaluation using LangChain.', lessons: ['LangChain Foundations', 'Prompt Templates & Output Parsers', 'Chains & Runnables', 'Retrieval-Augmented Generation', 'Tools & Function Calling', 'Memory & Conversational Apps', 'Evaluating LangChain Apps'] },
+  { id: 'langchain', title: 'LangChain & LLM Apps', icon: '🦜', category: 'AI', level: 'Advanced', prereq: 'Intermediate Python and familiarity with LLM APIs.', project: 'a document question-answering assistant built with LangChain and RAG', description: 'Build LLM-powered applications with models, prompts, tools, retrieval and agents using LangChain.', lessons: ['Intro to Agentic AI', 'Intro to LangChain', 'Model Configuration', 'Prompt Engineering', 'Structured Output', 'Tools', 'What is RAG', 'RAG Implementation', 'LangChain Agent', 'Middleware', 'Guardrails', 'Memory', 'Runtime', 'Context Engineering', 'MCP Overview', 'MCP Tools', 'MCP Connections', 'MCP Auth'] },
   { id: 'langgraph', title: 'LangGraph Agents', icon: '🕸️', category: 'AI', level: 'Advanced', prereq: 'Python experience and a basic understanding of LLM tool calling.', project: 'a multi-step agent with state, conditional routing and human review checkpoints', description: 'Design stateful, controllable agent workflows with LangGraph instead of fragile prompt chains.', lessons: ['Graph-Based Agents', 'State & Node Design', 'Conditional Routing', 'Human-in-the-Loop Patterns', 'Persistence & Checkpoints', 'Multi-Agent Workflows', 'Debugging Agent Graphs'] },
   { id: 'ai-system-design', title: 'AI System Design', icon: '🏛️', category: 'AI', level: 'Advanced', prereq: 'Some backend or cloud experience helps; the course builds the AI-specific layer on top.', project: 'a design document and working prototype architecture for a production AI feature', description: 'Architect AI systems that survive real traffic: retrieval, scaling, cost, quality and safety trade-offs.', lessons: ['Designing AI Systems', 'LLM Application Architecture', 'Retrieval & Vector Search Design', 'Scaling Inference & Caching', 'Cost, Latency & Quality Trade-offs', 'Security & Guardrails', 'Observability for AI Systems'] },
   { id: 'mcp', title: 'MCP Servers & Tools', icon: '🔌', category: 'AI', level: 'Intermediate', prereq: 'Comfortable building small services in Python or TypeScript.', project: 'a published MCP server that exposes your own tools to AI clients', description: 'Build Model Context Protocol servers that give AI assistants secure, structured access to your tools and data.', lessons: ['Model Context Protocol Foundations', 'Building an MCP Server', 'Tools, Resources & Prompts', 'Connecting Clients & Hosts', 'Auth & Security for MCP', 'Deploying MCP Servers', 'Testing MCP Integrations'] },
@@ -226,8 +226,10 @@ function detail(c) {
           <p><a class="text-link" href="#/courses/${c.id}/00-orientation/00-roadmap">Read the course roadmap article <span aria-hidden="true">→</span></a></p>
           <div id="lessonList">${c.lessons.map((l, i) => {
             const planned = i >= avail;
+            const lesHref = (allCourseLessons(c).find((x) => x.no === pad(i + 1)) || {}).href;
+            const titleHtml = lesHref ? `<a class="lesson-link" href="${lesHref}">${escapeHTML(l)}</a>` : escapeHTML(l);
             return `
-            <div class="lesson${planned ? ' planned' : ''}"><label><input type="checkbox" data-index="${i}" ${planned ? 'disabled' : saved.includes(i) ? 'checked' : ''}><span>${pad(i + 1)} · ${escapeHTML(l)}</span>${planned ? '<span class="lesson-status">Planned</span>' : ''}</label></div>`;
+            <div class="lesson${planned ? ' planned' : ''}"><label><input type="checkbox" data-index="${i}" ${planned ? 'disabled' : saved.includes(i) ? 'checked' : ''}><span>${pad(i + 1)} · ${titleHtml}</span>${planned ? '<span class="lesson-status">Planned</span>' : ''}</label></div>`;
           }).join('')}
           </div>
         </section>
@@ -290,17 +292,7 @@ function dockerRoadmapArticle() {
     <aside class="article-side" aria-label="Docker for Engineers course navigation">
       <h2 class="side-title">Docker for Engineers</h2>
       ${statusBadge(dc)}
-      <p class="side-group-label">Orientation</p>
-      <nav class="side-links">
-        <a class="side-link active" href="#/courses/docker/00-orientation/00-roadmap" aria-current="page">Roadmap</a>
-        <a class="side-link" href="#/courses/docker/00-orientation/01-introduction">Introduction: Why Docker</a>
-        <a class="side-link" href="#/courses/docker/00-orientation/02-installing-docker">Installing Docker</a>
-        <a class="side-link" href="#/courses/docker/00-orientation/03-docker-vs-vms">Docker vs VMs</a>
-      </nav>
-      <p class="side-group-label">Episodes</p>
-      <nav class="side-links">
-        ${dc.lessons.map((l, i) => `<a class="side-link side-episode${i < avail ? '' : ' planned'}" href="#/courses/docker"><span class="side-ep-no">${pad(i + 1)}</span><span>${escapeHTML(l)}</span><span class="side-ep-state">${i < avail ? 'Available' : 'Planned'}</span></a>`).join('')}
-      </nav>
+      ${sidebarSections(dc, '#/courses/docker/00-orientation/00-roadmap')}
       <div class="side-external">
         <a href="#/courses/docker">← Course Outline</a>
         <a href="${dc.playlist}" target="_blank" rel="noopener noreferrer">YouTube Playlist ↗</a>
@@ -645,14 +637,7 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
     <aside class="article-side" aria-label="Docker for Engineers course navigation">
       <h2 class="side-title">Docker for Engineers</h2>
       ${statusBadge(dc)}
-      <p class="side-group-label">Orientation</p>
-      <nav class="side-links">
-        ${ORIENTATION_ORDER.map((s) => `<a class="side-link${s === slug ? ' active' : ''}" href="#/courses/docker/00-orientation/${s}"${s === slug ? ' aria-current="page"' : ''}>${ORIENTATION_LABELS[s]}</a>`).join('')}
-      </nav>
-      <p class="side-group-label">Episodes</p>
-      <nav class="side-links">
-        ${dc.lessons.map((l, i) => `<a class="side-link side-episode${i < avail ? '' : ' planned'}" href="#/courses/docker"><span class="side-ep-no">${pad(i + 1)}</span><span>${escapeHTML(l)}</span><span class="side-ep-state">${i < avail ? 'Available' : 'Planned'}</span></a>`).join('')}
-      </nav>
+      ${sidebarSections(dc, '#/courses/docker/00-orientation/' + slug)}
       <div class="side-external">
         <a href="#/courses/docker">← Course Outline</a>
         <a href="${dc.playlist}" target="_blank" rel="noopener noreferrer">YouTube Playlist ↗</a>
@@ -702,8 +687,9 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
 function courseRoadmapArticle(c) {
   const avail = availableCount(c);
   const isAvail = c.status === 'available';
-  const partNames = ['Part 1: Foundations', 'Part 2: Core Skills', 'Part 3: Hands-On Projects', 'Part 4: Production & Next Steps'];
-  const chunks = [c.lessons.slice(0, 2), c.lessons.slice(2, 4), c.lessons.slice(4, 6), c.lessons.slice(6)].filter((g) => g.length);
+  const partSections = courseSections(c).slice(1);
+  const partNames = partSections.map((s) => s.name);
+  const chunks = partSections.map((s) => s.lessons.map((l) => l.title)).filter((g) => g.length);
   const toc = [['prerequisites', 'Prerequisites']];
   chunks.forEach((g, pi) => {
     toc.push([`part-${pi + 1}`, partNames[pi]]);
@@ -756,22 +742,16 @@ function courseRoadmapArticle(c) {
           ${c.lessons.slice(0, 6).map((l) => `<li>Hands-on experience with ${escapeHTML(l.charAt(0).toLowerCase() + l.slice(1))}</li>`).join('')}
           <li>A runnable project you can extend further and show in your portfolio</li>
         </ul>`;
-  const next = c.playlist
-    ? { href: c.playlist, label: 'Episode 01 on YouTube', kicker: 'Next · YouTube ↗', external: true }
+  const firstChild = allCourseLessons(c).find((l) => !l.href.endsWith('00-roadmap'));
+  const next = firstChild
+    ? { href: firstChild.href, label: firstChild.title, kicker: 'Next →' }
     : { href: '#/courses', label: 'Browse All Courses', kicker: 'Next →' };
   return `
   <div class="article-shell">
     <aside class="article-side" aria-label="${escapeHTML(c.title)} course navigation">
       <h2 class="side-title">${escapeHTML(c.title)}</h2>
       ${statusBadge(c)}
-      <p class="side-group-label">Orientation</p>
-      <nav class="side-links">
-        <a class="side-link active" href="#/courses/${c.id}/00-orientation/00-roadmap" aria-current="page">Roadmap</a>
-      </nav>
-      <p class="side-group-label">Course Outline</p>
-      <nav class="side-links">
-        ${c.lessons.map((l, i) => `<a class="side-link side-episode${isAvail && i >= avail ? ' planned' : ''}" href="#/courses/${c.id}"><span class="side-ep-no">${pad(i + 1)}</span><span>${escapeHTML(l)}</span><span class="side-ep-state">${lessonState(i)}</span></a>`).join('')}
-      </nav>
+      ${sidebarSections(c, '#/courses/' + c.id + '/00-orientation/00-roadmap')}
       <div class="side-external">
         <a href="#/courses/${c.id}">← Course Outline</a>
         ${c.playlist ? `<a href="${c.playlist}" target="_blank" rel="noopener noreferrer">YouTube Playlist ↗</a>` : `<a href="${YT}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>`}
@@ -807,6 +787,450 @@ function courseRoadmapArticle(c) {
       <nav class="article-nav" aria-label="Lesson navigation">
         <a class="article-nav-card" href="#/courses/${c.id}"><span>← Previous</span><strong>${escapeHTML(c.title)} Outline</strong></a>
         <a class="article-nav-card next" href="${next.href}"${next.external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${next.kicker}</span><strong>${next.label}</strong></a>
+      </nav>
+    </article>
+
+    <aside class="article-toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <nav>${tocLinks}</nav>
+    </aside>
+  </div>`;
+}
+
+/* ---------- Child lesson pages (sections per course) ---------- */
+const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+function courseSections(c) {
+  const L = c.lessons;
+  const state = (i) => (c.status === 'available' ? (i < availableCount(c) ? 'Available' : 'Planned') : 'Private');
+  const ep = (i, sec) => ({ slug: `${pad(i + 1)}-${slugify(L[i])}`, title: L[i], href: `#/courses/${c.id}/${sec}/${pad(i + 1)}-${slugify(L[i])}`, no: pad(i + 1), state: state(i) });
+  const roadmap = { slug: '00-roadmap', title: 'Roadmap', href: `#/courses/${c.id}/00-orientation/00-roadmap` };
+  if (c.id === 'docker') {
+    return [
+      { slug: '00-orientation', name: 'Orientation', lessons: [
+        roadmap,
+        { slug: '01-introduction', title: 'Introduction: Why Docker', href: '#/courses/docker/00-orientation/01-introduction' },
+        { slug: '02-installing-docker', title: 'Installing Docker', href: '#/courses/docker/00-orientation/02-installing-docker' },
+        { slug: '03-docker-vs-vms', title: 'Docker vs VMs', href: '#/courses/docker/00-orientation/03-docker-vs-vms' },
+      ] },
+      { slug: '01-foundations', name: 'Foundations', lessons: [ep(0, '01-foundations'), ep(1, '01-foundations')] },
+      { slug: '02-building-images', name: 'Building Images', lessons: [ep(2, '02-building-images')] },
+      { slug: '03-data-and-networking', name: 'Data & Networking', lessons: [ep(3, '03-data-and-networking'), ep(4, '03-data-and-networking')] },
+      { slug: '04-compose-projects', name: 'Compose & Projects', lessons: [ep(5, '04-compose-projects'), ep(6, '04-compose-projects'), ep(7, '04-compose-projects')] },
+    ];
+  }
+  if (c.id === 'langchain') {
+    const lc = (i, sec, slug) => ({ slug, title: L[i], href: `#/courses/langchain/${sec}/${slug}`, no: pad(i + 1), state: 'Private' });
+    return [
+      { slug: '00-orientation', name: 'Orientation', lessons: [roadmap] },
+      { slug: '01-foundations', name: 'Stage 1: Foundations', lessons: [lc(0, '01-foundations', '01-intro-to-agentic-ai'), lc(1, '01-foundations', '02-intro-to-langchain'), lc(2, '01-foundations', '03-model-configuration')] },
+      { slug: '02-build-with-llms', name: 'Stage 2: Build with LLMs', lessons: [lc(3, '02-build-with-llms', '04-prompt-engineering'), lc(4, '02-build-with-llms', '05-structured-output'), lc(5, '02-build-with-llms', '06-tools')] },
+      { slug: '03-knowledge-rag', name: 'Stage 3: Knowledge (RAG)', lessons: [lc(6, '03-knowledge-rag', '07-what-is-rag'), lc(7, '03-knowledge-rag', '08-rag-implementation')] },
+      { slug: '04-production-agents', name: 'Stage 4: Production Agents', lessons: [lc(8, '04-production-agents', '09-langchain-agent'), lc(9, '04-production-agents', '10-middleware'), lc(10, '04-production-agents', '11-guardrails'), lc(11, '04-production-agents', '12-memory'), lc(12, '04-production-agents', '13-runtime')] },
+      { slug: '05-context-integrations', name: 'Stage 5: Agent Context & Integrations', lessons: [lc(13, '05-context-integrations', '14-context-engineering'), lc(14, '05-context-integrations', '15-mcp-overview'), lc(15, '05-context-integrations', '16-mcp-tools'), lc(16, '05-context-integrations', '17-mcp-connections'), lc(17, '05-context-integrations', '18-mcp-auth')] },
+    ];
+  }
+  const generic = [
+    { slug: '00-orientation', name: 'Orientation', lessons: [roadmap] },
+    { slug: '01-foundations', name: 'Foundations', lessons: L.slice(0, 3).map((_, i) => ep(i, '01-foundations')) },
+    { slug: '02-core-skills', name: 'Core Skills', lessons: L.slice(3, 6).map((_, j) => ep(j + 3, '02-core-skills')) },
+  ];
+  if (L.length > 6) generic.push({ slug: '03-projects-production', name: 'Projects & Production', lessons: L.slice(6).map((_, j) => ep(j + 6, '03-projects-production')) });
+  return generic;
+}
+function sidebarSections(course, activeHref) {
+  return courseSections(course).map((sec) => `
+      <p class="side-group-label">${escapeHTML(sec.name)}</p>
+      <nav class="side-links">
+        ${sec.lessons.map((l) => `<a class="side-link side-episode${l.state === 'Planned' ? ' planned' : ''}${l.href === activeHref ? ' active' : ''}" href="${l.href}"${l.href === activeHref ? ' aria-current="page"' : ''}>${l.no ? `<span class="side-ep-no">${l.no}</span>` : ''}<span>${escapeHTML(l.title)}</span>${l.state ? `<span class="side-ep-state">${l.state}</span>` : ''}</a>`).join('')}
+      </nav>`).join('');
+}
+function allCourseLessons(course) {
+  return courseSections(course).flatMap((s) => s.lessons);
+}
+
+/* Hand-authored lesson content for LangChain & LLM Apps (original writing) */
+const LANGCHAIN_LESSONS = {
+  '01-intro-to-agentic-ai': {
+    lead: "An agentic system is an LLM that can act in a loop: look at its context, decide what to do next, call a tool, read the result, and repeat until the task is done. This lesson separates real agents from ordinary chatbots — and shows when each is the right tool.",
+    concepts: [
+      "A chatbot answers; an <strong>agent</strong> pursues a goal through several steps, choosing actions as results come back.",
+      "Core components: the <strong>model</strong> (decision-maker), <strong>tools</strong> (hands), <strong>memory/context</strong> (state), and <strong>guardrails</strong> (limits).",
+      "The loop is always: observe → think/decide → act (tool call) → observe the result → repeat or finish.",
+      "Agents trade cost, latency and determinism for autonomy — use them when steps are unpredictable, not for fixed workflows.",
+      "LangChain supplies the building blocks; LangGraph supplies the controlled, stateful graph an agent runs on.",
+    ],
+    practice: [
+      "List three tasks you do weekly that need unpredictable multi-step work — those are agent candidates.",
+      "On paper, write the observe–decide–act loop for one of them, including where it should stop.",
+    ],
+  },
+  '02-intro-to-langchain': {
+    lead: "LangChain is a framework for building applications on top of LLMs. It does not replace the model — it standardises the plumbing around it: models, prompts, parsers, tools, retrievers and agents, so you assemble rather than reinvent.",
+    concepts: [
+      "Chat models, prompts and output parsers are the core building blocks; chains compose them.",
+      "The <code>|</code> pipe (LCEL) connects components into a runnable pipeline with streaming built in.",
+      "Integrations live in partner/community packages — pick the package per provider, keep app code stable.",
+      "LangChain for application logic; LangGraph when you need explicit state and control flow.",
+    ],
+    code: { title: 'Your first chain', code: 'pip install langchain langchain-openai\n\nfrom langchain.chat_models import init_chat_model\n\nmodel = init_chat_model("gpt-5-mini", model_provider="openai")\nresult = model.invoke("In one sentence: what is Docker?")\nprint(result.content)' },
+    practice: [
+      "Run the snippet above with your own API key, then swap the provider name — the calling code should not change.",
+      "Pipe the model through a simple prompt template and print the raw message object, not just its content.",
+    ],
+  },
+  '03-model-configuration': {
+    lead: "Model configuration decides which model you call, with what parameters, and how results come back. Done well, swapping providers becomes a one-line change instead of a refactor.",
+    concepts: [
+      "Chat models return <strong>message objects</strong> (content, role, metadata) — not plain strings like legacy completion models.",
+      "<code>init_chat_model()</code> creates a model from a provider + name pair, hiding vendorclient differences.",
+      "Key parameters: <code>temperature</code> (randomness), <code>max_tokens</code>, timeout and retries — set them deliberately, not by default.",
+      "API keys belong in environment variables, never in code.",
+      "The same interface supports streaming, batching and async calls, so performance work does not rewrite your app.",
+    ],
+    code: { title: 'Configure once, call anywhere', code: '# .env\nOPENAI_API_KEY=sk-...\n\nfrom langchain.chat_models import init_chat_model\n\nmodel = init_chat_model(\n    "gpt-5-mini",\n    model_provider="openai",\n    temperature=0.2,\n)' },
+    practice: [
+      "Instantiate the same model with temperature 0 and 1.2 — compare how deterministic the answers feel.",
+      "Change only the provider/model pair and run the identical invoke() call.",
+    ],
+  },
+  '04-prompt-engineering': {
+    lead: "Prompts are the interface between your application and the model. LangChain turns prompt strings into reusable, testable templates with named variables instead of fragile string concatenation.",
+    concepts: [
+      "<strong>System prompts</strong> set role and rules; <strong>human prompts</strong> carry the actual task and data.",
+      "<code>ChatPromptTemplate</code> builds a list of messages from a template with <code>{variables}</code>.",
+      "<code>MessagesPlaceholder</code> injects chat history where it belongs in the sequence.",
+      "<strong>Few-shot examples</strong> (a few input/output pairs) teach format more reliably than instructions alone.",
+      "Partial variables and composition let one template serve many contexts without copy-paste.",
+    ],
+    code: { title: 'A reusable chat template', code: 'from langchain_core.prompts import ChatPromptTemplate\n\nprompt = ChatPromptTemplate.from_messages([\n    ("system", "You are a concise tutor for {topic}."),\n    ("human", "Explain {concept} in two sentences."),\n])\n\nmessages = prompt.format_messages(topic="Docker", concept="containers")' },
+    practice: [
+      "Convert a prompt you use often into a ChatPromptTemplate with named variables.",
+      "Add two few-shot examples and compare the output format before and after.",
+    ],
+  },
+  '05-structured-output': {
+    lead: "Free-text answers are hard to use in code. Structured output makes the model return exactly the fields your application needs — validated, typed and ready to consume.",
+    concepts: [
+      "Define the shape first with a Pydantic model: field names, types and descriptions.",
+      "<code>model.with_structured_output(Schema)</code> binds the model to that schema (usually via tool/function calling under the hood).",
+      "Validation errors become visible exceptions you can retry on — instead of silently bad parses.",
+      "Give fields clear descriptions: the model uses them as instructions for what belongs in each field.",
+    ],
+    code: { title: 'Structured output with Pydantic', code: 'from pydantic import BaseModel, Field\n\nclass Recipe(BaseModel):\n    title: str\n    minutes: int = Field(description="Total cooking time")\n    vegetarian: bool\n\nstructured = model.with_structured_output(Recipe)\nresult = structured.invoke("Give me a 20-minute vegetarian pasta")' },
+    practice: [
+      "Define a schema for a domain you work in (tickets, invoices, notes) and extract it from one paragraph of text.",
+      "Deliberately request something that cannot fit the schema and observe the failure mode.",
+    ],
+  },
+  '06-tools': {
+    lead: "Tools are how a model acts on the world: functions with a name, a description and a typed schema that the model can choose to call. This lesson covers defining tools and the calling loop around them.",
+    concepts: [
+      "A tool is a function plus metadata: <strong>name, description and argument schema</strong> — the description is effectively prompt text, so write it for the model.",
+      "The <code>@tool</code> decorator turns any Python function into a LangChain tool automatically.",
+      "<code>bind_tools()</code> advertises tools to the model; it decides when to call them and with what arguments.",
+      "Tool results (including errors) are fed back to the model as messages — handle failures as data, not crashes.",
+      "Keep tools least-privilege: give the model only the capabilities the task actually needs.",
+    ],
+    code: { title: 'Define a tool', code: 'from langchain_core.tools import tool\n\n@tool\ndef get_weather(city: str) -> str:\n    """Get the current weather for a city."""\n    return f"sunny in {city}"\n\nmodel_with_tools = model.bind_tools([get_weather])' },
+    practice: [
+      "Turn an existing helper function from your code into a tool with the @tool decorator.",
+      "Ask a question that requires the tool and one that does not — compare the model\u2019s behaviour.",
+    ],
+  },
+  '07-what-is-rag': {
+    lead: "Retrieval-Augmented Generation grounds an LLM in your own documents. Instead of relying only on what the model memorised, the app retrieves relevant passages at question time and answers from them.",
+    concepts: [
+      "LLMs have cut-off dates and no access to your private data — RAG fixes both by supplying context per question.",
+      "The pipeline: <strong>load → chunk → embed → store → retrieve → augment prompt → generate</strong>.",
+      "Embeddings turn text into vectors so search matches meaning, not just keywords.",
+      "Chunk size and how many passages you retrieve (top-k) are the two knobs that most affect answer quality.",
+      "RAG reduces hallucination but does not eliminate it — citations and confidence checks still matter.",
+    ],
+    practice: [
+      "Pick ten pages of your own notes and sketch the pipeline for questions over them.",
+      "Write three questions whose answers exist only in those notes — your acceptance test for Lesson 08.",
+    ],
+  },
+  '08-rag-implementation': {
+    lead: "This lesson assembles a working RAG pipeline end to end: load documents, split them into chunks, embed and index them, retrieve the relevant ones per question, and answer with sources.",
+    concepts: [
+      "Loaders read PDFs, web pages, markdown and more into a common Document shape.",
+      "Text splitters cut documents into overlapping chunks sized for retrieval, not reading.",
+      "An embedding model + vector store (FAISS, Chroma) makes chunks searchable by meaning.",
+      "A retriever returns the top-k most relevant chunks for a query.",
+      "The final prompt includes those chunks explicitly — ask the model to answer from them and cite sources.",
+    ],
+    code: { title: 'RAG pipeline sketch', code: 'from langchain_community.document_loaders import TextLoader\nfrom langchain_text_splitters import RecursiveCharacterTextSplitter\n\nloader = TextLoader("notes.md")\ndocs = loader.load()\nchunks = RecursiveCharacterTextSplitter(chunk_size=1000).split_documents(docs)\n# embed + index chunks -> vector store -> retriever -> QA prompt' },
+    practice: [
+      "Build the pipeline over your own notes from Lesson 07 and ask your three test questions.",
+      "Change chunk_size and top-k; note which answers improve and which degrade.",
+    ],
+  },
+  '09-langchain-agent': {
+    lead: "A LangChain agent is a model plus tools plus a loop: the model inspects the goal, calls tools, reads results and iterates. This lesson builds that loop and the controls that keep it safe.",
+    concepts: [
+      "The agent decides the next action each iteration — you supply tools and a stopping condition, not a fixed script.",
+      "Modern LangChain provides agent factories that wire model + tools + prompt into a runnable loop.",
+      "Tool results and errors go back into the conversation as observations for the next decision.",
+      "Always cap iterations/steps: an unbounded loop is a cost and reliability incident waiting to happen.",
+    ],
+    code: { title: 'Agent with tools', code: 'from langchain.agents import create_agent\n\nagent = create_agent(\n    model="gpt-5-mini",\n    tools=[get_weather],\n    system_prompt="You are a helpful assistant.",\n)\nresult = agent.invoke({"messages": [{"role": "user", "content": "Weather in Berlin?"}]})' },
+    practice: [
+      "Give your Lesson 06 tool to an agent and ask a two-step question that needs it twice.",
+      "Feed the agent an impossible request and watch how it handles the error observation.",
+    ],
+  },
+  '10-middleware': {
+    lead: "Middleware wraps the moments around model and tool calls — before, after and around — so logging, retries, prompt changes and policy checks live in one reusable layer instead of scattered code.",
+    concepts: [
+      "Think of middleware as hooks: before the model runs, after tools return, around the whole call.",
+      "Common jobs: logging inputs/outputs, caching equivalent calls, retrying transient failures, trimming history.",
+      "Middleware can modify the request (extra instructions, retrieved context) before the model sees it.",
+      "Keeping cross-cutting behaviour in middleware keeps your agent logic readable and testable.",
+    ],
+    practice: [
+      "List three behaviours your app needs on every call (logging, limits, redaction) — those are middleware candidates.",
+      "Sketch the hook order for a request lifecycle: request → model → tool → model → response.",
+    ],
+  },
+  '11-guardrails': {
+    lead: "Guardrails are the checks that keep an LLM feature inside its intended behaviour: validating inputs, constraining outputs, and stopping dangerous actions before they run.",
+    concepts: [
+      "Input guardrails: reject off-topic, abusive or injection-style prompts before they cost a model call.",
+      "Output guardrails: schema validation, banned-content and PII checks on results before users see them.",
+      "Action guardrails: tools that delete, send or pay require explicit approval or strict allow-lists.",
+      "Defence in depth: combine prompt instructions, validation code and human review — no single layer is enough.",
+    ],
+    practice: [
+      "Write five adversarial prompts for your own app idea and decide which guardrail should catch each.",
+      "Add one human-approval gate to a destructive tool in your design and justify its placement.",
+    ],
+  },
+  '12-memory': {
+    lead: "Memory is how an app carries information across turns and sessions. LangChain separates short-term conversation history from long-term stored knowledge — and both have failure modes worth knowing.",
+    concepts: [
+      "Short-term memory is the message history sent with each call; it grows until the context window pushes back.",
+      "Manage it: trim old turns, or summarise history into a state the model can keep using.",
+      "Sessions are keyed (for example by thread/user id) so conversations do not leak into each other.",
+      "Long-term memory (preferences, facts) belongs in a store you control — retrieved deliberately, not pasted wholesale.",
+    ],
+    practice: [
+      "Run a ten-turn conversation and print your message list each turn — watch the growth.",
+      "Implement a trimming rule (keep last N turns) and compare answers before and after.",
+    ],
+  },
+  '13-runtime': {
+    lead: "Runtime is everything about executing the app: configuration passed per call, streaming responses, limits, cancellation and observability. It is the difference between a demo loop and a service.",
+    concepts: [
+      "Per-call config carries thread/session ids, recursion/step limits and callbacks.",
+      "Streaming surfaces tokens and intermediate tool events as they happen — essential for responsive UIs.",
+      "Timeouts and cancellation stop runaway loops from becoming runaway bills.",
+      "Callbacks/hooks are your observability points: log tokens, latency and tool calls per run.",
+    ],
+    practice: [
+      "Stream a response and timestamp when the first token arrives versus the last.",
+      "Set a low step limit on an agent task and observe the controlled failure.",
+    ],
+  },
+  '14-context-engineering': {
+    lead: "Context engineering is the discipline of deciding exactly what the model sees on every call: system prompt, history, retrieved passages, tool descriptions and state. Relevant context beats maximum context.",
+    concepts: [
+      "The model only knows what is in context — missing facts look exactly like wrong answers.",
+      "More context is not better: irrelevant passages crowd out signal and inflate cost.",
+      "Budget tokens deliberately across instructions, history, retrieval and tool results.",
+      "Tool descriptions and schemas are context too — vague descriptions produce vague tool use.",
+      "Evaluate context quality separately from the model: garbage in, gospel-sounding garbage out.",
+    ],
+    practice: [
+      "Print the exact prompt your app sends for one request and audit every block in it.",
+      "Remove one context block at a time and measure which removals actually hurt answer quality.",
+    ],
+  },
+  '15-mcp-overview': {
+    lead: "The Model Context Protocol (MCP) is an open standard for connecting AI hosts to tools and data through servers. Instead of bespoke integrations per app, you build one MCP server and any compliant client can use it.",
+    concepts: [
+      "Three roles: the <strong>host</strong> app (your AI assistant), <strong>clients</strong> inside it, and <strong>servers</strong> exposing capabilities.",
+      "Servers offer three primitives: <strong>tools</strong> (actions), <strong>resources</strong> (readable data) and <strong>prompts</strong> (templates).",
+      "Local servers often run over stdio; remote servers use HTTP transports.",
+      "MCP replaces one-off glue code with a shared contract: discover capabilities, then call them uniformly.",
+    ],
+    practice: [
+      "Sketch a server that exposes one tool from a system you already use.",
+      "List which primitive (tool/resource/prompt) fits each capability in your sketch.",
+    ],
+  },
+  '16-mcp-tools': {
+    lead: "MCP tools are functions a server advertises with name, description and input schema. Clients list them, the model chooses one, and the server executes it — this lesson builds that contract cleanly.",
+    concepts: [
+      "Tool descriptions are instructions to an LLM — write them like API docs for a smart but literal reader.",
+      "Input schemas (types, required fields) prevent malformed calls before your code runs.",
+      "Results can be plain text or structured content; errors should be returned as readable results the model can react to.",
+      "Mark read-only tools clearly, and keep destructive operations behind explicit names and confirmations.",
+    ],
+    practice: [
+      "Write tool descriptions for your Lesson 15 sketch and read them as the model would.",
+      "Call your tool with a missing required argument and design the error message it should receive.",
+    ],
+  },
+  '17-mcp-connections': {
+    lead: "Connections are the transport layer: how a client launches or reaches a server, keeps a session, and calls tools over it. Local stdio and remote HTTP behave differently — choose consciously.",
+    concepts: [
+      "Local servers: the client spawns the process and talks over stdio — simple, same-machine only.",
+      "Remote servers: streamable HTTP (or SSE) endpoints reachable over the network, with headers for auth.",
+      "Client configuration declares servers, commands/env or URLs, and is usually plain JSON.",
+      "Lifecycle matters: connect, list capabilities, call, then close cleanly — sessions are stateful.",
+      "Multiple servers can be connected at once; tool namespacing prevents collisions.",
+    ],
+    practice: [
+      "Write the client config JSON for one local and one remote server (fake the remote URL).",
+      "Decide for your Lesson 15 server: stdio or HTTP — justify by who runs it and where.",
+    ],
+  },
+  '18-mcp-auth': {
+    lead: "An MCP server is a capability endpoint, so it needs the same security discipline as any API: authentication, least-privilege scopes, and audit trails on every call.",
+    concepts: [
+      "Local stdio servers inherit your machine\u2019s trust boundary — still keep secrets out of tool arguments and logs.",
+      "Remote servers should require authentication: API keys for simple cases, OAuth for user-delegated access.",
+      "Scope tools narrowly: a read-only reporting server should never hold write credentials.",
+      "Log every tool call (caller, tool, arguments shape, result) — MCP servers are audit points by design.",
+      "Assume prompts are adversarial input: validate arguments server-side, never trust the model\u2019s formatting.",
+    ],
+    practice: [
+      "List the credentials your Lesson 15 server would hold and the blast radius if each leaked.",
+      "Design scopes for two roles (viewer, operator) over your tool list.",
+    ],
+  },
+};
+
+const LESSON_TIPS = {
+  AI: ['Skipping evaluation and trusting the first output you see', 'Hard-coding API keys and prompts inside application code', 'Ignoring per-call cost and latency until they surprise you'],
+  Backend: ['Testing only the happy path', 'Validating input only in the frontend', 'Committing secrets or environment-specific configuration'],
+  Frontend: ['Fetching data without loading and error states', 'Storing derived values in state instead of computing them', 'Skipping accessibility checks until the end'],
+  MLOps: ['Shipping a model without a rollback plan', 'Training and serving with different preprocessing code', 'No monitoring for data drift after launch'],
+  Kubernetes: ['Ignoring resource requests and limits', 'Debugging only inside the pod, never the events', 'Applying changes by hand instead of declaratively'],
+  Containers: ['Running everything as root', 'Baking secrets into images', 'Skipping .dockerignore and shipping huge build contexts'],
+  GitOps: ['Editing cluster state by hand', 'No rollback path when a sync fails', 'Secrets stored in plain text in Git'],
+  Cloud: ['Leaving permissive network rules in place', 'No cost alarms on the account', 'Assuming every region behaves identically'],
+  Platform: ['Building golden paths nobody asked for', 'Skipping the developer feedback loop', 'Ignoring observability until adoption stalls'],
+  Foundations: ['Guessing commands instead of reading error messages', 'Changing three things at once while debugging', 'Skipping the basics and copying advanced configs blindly'],
+};
+function genericLessonBody(c, lesson) {
+  const t = lesson.title;
+  const low = t.charAt(0).toLowerCase() + t.slice(1);
+  const tips = LESSON_TIPS[c.category] || LESSON_TIPS.Foundations;
+  return {
+    toc: [['learn', 'What you will learn'], ['concepts', 'Key concepts'], ['lab', 'Hands-on lab'], ['mistakes', 'Common mistakes'], ['practice', 'Practice'], ['takeaways', 'Key takeaways']],
+    body: `
+        <h1 id="overview">${escapeHTML(t)}</h1>
+        <p class="article-lead">In this lesson from <em>${escapeHTML(c.title)}</em>, you will work through ${escapeHTML(low)} from first principles to a working hands-on example — the concepts first, then the practice, then the mistakes that usually follow.</p>
+        <h2 id="learn">What you will learn</h2>
+        <ul>
+          <li>What ${escapeHTML(low)} is, and where it sits in the ${escapeHTML(c.category.toLowerCase())} workflow</li>
+          <li>The core vocabulary and mental model behind it</li>
+          <li>How to apply it in a small, realistic example</li>
+          <li>How to recognise — and recover from — the common failure modes</li>
+        </ul>
+        <h2 id="concepts">Key concepts</h2>
+        <p>${escapeHTML(c.description)} Everything in this lesson connects back to that workflow: understand the inputs, transform them deliberately, and verify the output before moving on. Keep the previous lesson&rsquo;s result open beside you — this builds directly on it.</p>
+        <div class="article-code">
+          <div class="article-code-head"><span>Hands-on lab</span><button type="button" class="code-copy">Copy code</button></div>
+          <pre><code>Lab checklist — ${escapeHTML(t)}
+[ ] Read or watch the lesson end to end
+[ ] Reproduce the example in your own workspace
+[ ] Break it on purpose, read the error, fix it
+[ ] Write down what surprised you</code></pre>
+        </div>
+        <h2 id="mistakes">Common mistakes</h2>
+        <ul>${tips.map((x) => `<li>${escapeHTML(x)}</li>`).join('')}</ul>
+        <h2 id="practice">Practice</h2>
+        <ul>
+          <li>Redo the lab without looking — if you get stuck, note exactly where and why.</li>
+          <li>Change one variable (an input, a version, a setting) and predict the result before you run it.</li>
+          <li>Explain ${escapeHTML(low)} out loud in two sentences, as if teaching a teammate.</li>
+        </ul>
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>
+          <li>${escapeHTML(t)} is a building block of ${escapeHTML(c.title)}, not an isolated trick.</li>
+          <li>The lab matters more than the reading: reproduce it, break it, fix it.</li>
+          <li>Next lesson builds on this one — finish the practice before moving on.</li>
+        </ul>`,
+  };
+}
+function lessonArticlePage(c, sec, lesson) {
+  const flat = allCourseLessons(c);
+  const idx = flat.findIndex((l) => l.href === lesson.href);
+  const authored = c.id === 'langchain' ? LANGCHAIN_LESSONS[lesson.slug] : null;
+  let toc;
+  let body;
+  if (authored) {
+    toc = [['concepts', 'Key concepts']];
+    if (authored.code) toc.push(['example', 'Example']);
+    toc.push(['practice', 'Practice'], ['takeaways', 'Key takeaways']);
+    body = `
+        <h1 id="overview">${escapeHTML(lesson.title)}</h1>
+        <p class="article-lead">${authored.lead}</p>
+        <h2 id="concepts">Key concepts</h2>
+        <ul>${authored.concepts.map((x) => `<li>${x}</li>`).join('')}</ul>
+        ${authored.code ? `<h2 id="example">Example</h2>
+        <div class="article-code">
+          <div class="article-code-head"><span>${escapeHTML(authored.code.title)}</span><button type="button" class="code-copy">Copy code</button></div>
+          <pre><code>${escapeHTML(authored.code.code)}</code></pre>
+        </div>` : ''}
+        <h2 id="practice">Practice</h2>
+        <ul>${authored.practice.map((x) => `<li>${x}</li>`).join('')}</ul>
+        <h2 id="takeaways">Key takeaways</h2>
+        <ul>${authored.concepts.slice(0, 3).map((x) => `<li>${x}</li>`).join('')}</ul>`;
+  } else {
+    const g = genericLessonBody(c, lesson);
+    toc = g.toc;
+    body = g.body;
+  }
+  const tocLinks = toc.map(([id, label]) => `<a href="#" data-scroll-to="${id}">${escapeHTML(label)}</a>`).join('');
+  const prev = flat[idx - 1] || { title: `${c.title} Outline`, href: `#/courses/${c.id}` };
+  const next = flat[idx + 1] || (c.playlist
+    ? { title: 'Episode 01 on YouTube', href: c.playlist, external: true }
+    : { title: 'Browse All Courses', href: '#/courses' });
+  return `
+  <div class="article-shell">
+    <aside class="article-side" aria-label="${escapeHTML(c.title)} course navigation">
+      <h2 class="side-title">${escapeHTML(c.title)}</h2>
+      ${statusBadge(c)}
+      ${sidebarSections(c, lesson.href)}
+      <div class="side-external">
+        <a href="#/courses/${c.id}">← Course Outline</a>
+        ${c.playlist ? `<a href="${c.playlist}" target="_blank" rel="noopener noreferrer">YouTube Playlist ↗</a>` : `<a href="${YT}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>`}
+        <a href="${c.repo || GH}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-topbar">
+        <span class="article-crumb">${escapeHTML(c.category)} · ${escapeHTML(sec.name)}</span>
+        <button type="button" class="copy-md-btn" id="copy-md-btn">⧉ Copy Markdown</button>
+      </div>
+      <details class="article-toc-mobile">
+        <summary>On this page</summary>
+        <nav aria-label="On this page">${tocLinks}</nav>
+      </details>
+      <div class="article-body" id="docker-article">
+        ${body}
+      </div>
+
+      <div class="article-cta">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Keep learning</p>
+          <h2>Watch it, build it, ship it.</h2>
+          <p>Follow the hands-on walkthroughs on YouTube and grab the code from GitHub.</p>
+        </div>
+        <div class="cta-actions">
+          ${c.playlist ? `<a class="btn" href="${c.playlist}" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>` : btn('Browse courses →', 'courses')}
+          <a class="text-link" href="${c.repo || GH}" target="_blank" rel="noopener noreferrer">Get the code <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="Lesson navigation">
+        <a class="article-nav-card" href="${prev.href}"><span>← Previous</span><strong>${escapeHTML(prev.title)}</strong></a>
+        <a class="article-nav-card next" href="${next.href}"${next.external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${next.external ? 'Next · YouTube ↗' : 'Next →'}</span><strong>${escapeHTML(next.title)}</strong></a>
       </nav>
     </article>
 
@@ -977,9 +1401,17 @@ function route() {
     '03-docker-vs-vms': ['Docker vs VMs', 'Containers vs virtual machines: the kernel-level difference that explains boot time, size, density and isolation.'],
   };
 
+  let lessonPage = null;
+  if (!isDockerRoadmap && !isCourseRoadmap && !isDockerOrientation && current && parts[2] && parts[3]) {
+    const sec = courseSections(current).find((s) => s.slug === parts[2]);
+    const les = sec ? sec.lessons.find((l) => l.slug === parts[3]) : null;
+    if (sec && les) lessonPage = { sec, les };
+  }
+
   if (isDockerRoadmap) app.innerHTML = dockerRoadmapArticle();
   else if (isCourseRoadmap) app.innerHTML = courseRoadmapArticle(current);
   else if (isDockerOrientation) app.innerHTML = orientationArticlePage(orientationSlug);
+  else if (lessonPage) app.innerHTML = lessonArticlePage(current, lessonPage.sec, lessonPage.les);
   else if (path === '/') app.innerHTML = home();
   else if (path === '/courses') app.innerHTML = coursesPage();
   else if (parts[0] === 'courses' && current) app.innerHTML = detail(current);
@@ -1002,6 +1434,7 @@ function route() {
     : orientationMeta[orientationSlug] ? orientationMeta[orientationSlug]
     : isDockerRoadmap ? ['Docker for Engineers: Course Roadmap', 'The complete Docker for Engineers learning roadmap — from your first container to Docker Compose, with episodes, prerequisites and learning outcomes.']
     : isCourseRoadmap ? [`${current.title}: Course Roadmap`, `${current.description} Full course roadmap with prerequisites, sequenced lessons and final project.`]
+    : lessonPage ? [lessonPage.les.title, `${current.title} — ${lessonPage.les.title}: concepts, hands-on lab, common mistakes and practice.`]
     : current ? [`${current.title}`, `${current.description} ${current.lessons.length} topics, hands-on and production-minded.`]
     : path === '/roadmap' ? ['Roadmap', 'The Systems That Ship learning roadmap: foundations, automated delivery, then intelligent AI systems.']
     : path === '/about' ? ['About', 'About Systems That Ship and Amit — cloud-native and platform engineering, from Kubernetes to AI.']
@@ -1012,8 +1445,8 @@ function route() {
   if (descEl) descEl.setAttribute('content', pageMeta[1]);
 
   if (path === '/courses') initializeCatalog();
-  if (isDockerRoadmap || isDockerOrientation || isCourseRoadmap) initArticle();
-  if (current && !isDockerRoadmap && !isDockerOrientation && !isCourseRoadmap) attachProgress(current.id);
+  if (isDockerRoadmap || isDockerOrientation || isCourseRoadmap || lessonPage) initArticle();
+  if (current && !isDockerRoadmap && !isDockerOrientation && !isCourseRoadmap && !lessonPage) attachProgress(current.id);
 
   /* Scroll reveal */
   const reveals = document.querySelectorAll('.reveal');
