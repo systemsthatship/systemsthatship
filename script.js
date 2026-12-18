@@ -7,7 +7,7 @@ const YT = 'https://www.youtube.com/@SystemsThatShip';
 const LI = 'https://www.linkedin.com/in/amit-kumar-cloud-data-and-ai/';
 
 const courses = [
-  { id: 'docker', title: 'Docker for Engineers', icon: '🐳', category: 'Containers', level: 'Beginner', status: 'available', description: 'Build reliable container images, compose applications and ship confidently.', availableLessons: 6, repo: 'https://github.com/systemsthatship/docker-zero-to-hero', playlist: 'https://www.youtube.com/watch?v=pcsSJFDM8sQ&list=PLTdHh3FCMVrM', lessons: ['Introduction to Docker', 'Docker Architecture & First Containers', 'Dockerfile & Building Custom Images', 'Docker Volumes & Persistent Storage', 'Docker Networking', 'Docker Compose', 'Multi-Container Applications', 'Docker Security & Best Practices'] },
+  { id: 'docker', title: 'Docker for Engineers', icon: '🐳', category: 'Containers', level: 'Beginner', status: 'available', description: 'Build reliable container images, compose applications and ship confidently.', availableLessons: 6, roadmapPage: 'courses/docker/00-orientation/00-roadmap', repo: 'https://github.com/systemsthatship/docker-zero-to-hero', playlist: 'https://www.youtube.com/watch?v=pcsSJFDM8sQ&list=PLTdHh3FCMVrM', lessons: ['Introduction to Docker', 'Docker Architecture & First Containers', 'Dockerfile & Building Custom Images', 'Docker Volumes & Persistent Storage', 'Docker Networking', 'Docker Compose', 'Multi-Container Applications', 'Docker Security & Best Practices'] },
   { id: 'kubernetes', title: 'Kubernetes & CKA Labs', icon: '☸️', category: 'Kubernetes', level: 'Intermediate', description: 'Clusters, workloads, storage, networking, security and real troubleshooting labs.', lessons: ['Understand cluster architecture', 'Deploy and manage workloads', 'Explore Services and Ingress', 'Configure storage', 'Set up RBAC', 'Troubleshoot a failed workload'] },
   { id: 'gitops', title: 'GitOps & Argo CD', icon: '🔁', category: 'GitOps', level: 'Intermediate', description: 'Deploy declaratively with Argo CD, Helm, Kustomize and automation.', lessons: ['GitOps principles', 'Argo CD installation', 'Create an application', 'Helm and Kustomize', 'Sync and promotion', 'Debug drift'] },
   { id: 'cloud', title: 'Cloud Engineering', icon: '☁️', category: 'Cloud', level: 'Beginner', description: 'Cloud architecture, networking, automation and platform operations.', lessons: ['Cloud foundations', 'Networking', 'Identity and access', 'Compute and storage', 'Architecture patterns', 'Resilience'] },
@@ -214,6 +214,7 @@ function detail(c) {
         <section class="box">
           <h2>Course outline</h2>
           <p>Check off topics as you complete them. Progress is saved in your browser.</p>
+          ${c.roadmapPage ? `<p><a class="text-link" href="#/${c.roadmapPage}">Read the course roadmap article <span aria-hidden="true">→</span></a></p>` : ''}
           <div id="lessonList">${c.lessons.map((l, i) => {
             const planned = i >= avail;
             return `
@@ -232,7 +233,7 @@ function detail(c) {
           <p id="progressLabel" aria-live="polite">${pc}% complete</p>
           <div id="progressbar" class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${pc}%"></span></div>
           <p>These are course outlines — follow the hands-on walkthroughs on YouTube and GitHub.</p>
-          <div class="btn-stack">${c.playlist ? `<a class="btn" href="${c.playlist}" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>` : ''}${btnGhost(c.repo ? 'GitHub repo' : 'GitHub', c.repo || GH)}${btnGhost('YouTube', YT)}</div>
+          <div class="btn-stack">${c.roadmapPage ? `<a class="btn ghost" href="#/${c.roadmapPage}">Roadmap article</a>` : ''}${c.playlist ? `<a class="btn" href="${c.playlist}" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>` : ''}${btnGhost(c.repo ? 'GitHub repo' : 'GitHub', c.repo || GH)}${btnGhost('YouTube', YT)}</div>
         </div>
       </aside>
     </div>
@@ -250,6 +251,237 @@ function attachProgress(id) {
     bar.setAttribute('aria-valuenow', String(percent));
     bar.querySelector('span').style.width = percent + '%';
   }));
+}
+
+/* ---------- Article: Docker course roadmap (blog-style lesson page) ---------- */
+function dockerRoadmapArticle() {
+  const dc = courses.find((c) => c.id === 'docker');
+  const avail = availableCount(dc);
+  const toc = [
+    ['prerequisites', 'Prerequisites'],
+    ['part-1', 'Part 1: Foundations'],
+    ['ep-01', '1. Introduction to Docker'],
+    ['ep-02', '2. Architecture & First Containers'],
+    ['part-2', 'Part 2: Building Images'],
+    ['ep-03', '3. Dockerfile & Custom Images'],
+    ['part-3', 'Part 3: Data and Networking'],
+    ['ep-04', '4. Volumes & Persistent Storage'],
+    ['ep-05', '5. Docker Networking'],
+    ['part-4', 'Part 4: Multi-Container Apps'],
+    ['ep-06', '6. Docker Compose'],
+    ['ep-07', '7. Multi-Container Applications'],
+    ['ep-08', '8. Security & Best Practices'],
+    ['project', 'The course project'],
+    ['outcomes', 'Final learning outcomes'],
+  ];
+  const tocLinks = toc.map(([id, label]) => `<a href="#" data-scroll-to="${id}">${label}</a>`).join('');
+  const list = (items) => `<ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+  return `
+  <div class="article-shell">
+    <aside class="article-side" aria-label="Docker for Engineers course navigation">
+      <h2 class="side-title">Docker for Engineers</h2>
+      ${statusBadge(dc)}
+      <p class="side-group-label">Orientation</p>
+      <nav class="side-links">
+        <a class="side-link active" href="#/${dc.roadmapPage}" aria-current="page">Course Roadmap</a>
+        <a class="side-link" href="#/courses/docker">Course Outline</a>
+      </nav>
+      <p class="side-group-label">Episodes</p>
+      <nav class="side-links">
+        ${dc.lessons.map((l, i) => `<a class="side-link side-episode${i < avail ? '' : ' planned'}" href="#/courses/docker"><span class="side-ep-no">${pad(i + 1)}</span><span>${escapeHTML(l)}</span><span class="side-ep-state">${i < avail ? 'Available' : 'Planned'}</span></a>`).join('')}
+      </nav>
+      <div class="side-external">
+        <a href="${dc.playlist}" target="_blank" rel="noopener noreferrer">YouTube Playlist ↗</a>
+        <a href="${dc.repo}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>
+      </div>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-topbar">
+        <span class="article-crumb">Docker · Orientation</span>
+        <button type="button" class="copy-md-btn" id="copy-md-btn">⧉ Copy Markdown</button>
+      </div>
+      <details class="article-toc-mobile">
+        <summary>On this page</summary>
+        <nav aria-label="On this page">${tocLinks}</nav>
+      </details>
+      <div class="article-body" id="docker-article">
+        <h1 id="overview">Docker for Engineers: Complete Learning Roadmap</h1>
+        <p class="article-lead">A structured roadmap for the Systems That Ship <em>Docker for Engineers</em> course. You will go from &ldquo;what is a container?&rdquo; to building custom images, persisting data, networking services and running multi-service applications with Docker Compose — the same workflow used in production teams.</p>
+
+        <h2 id="prerequisites">Prerequisites</h2>
+        ${list([
+          'Comfortable with the terminal — creating folders, moving between directories and running commands.',
+          'Docker installed (Docker Desktop on Windows/macOS, or Docker Engine on Linux). On Windows, WSL 2 is recommended.',
+          'An application to containerize. The examples use a small web service, but every concept applies to any stack.',
+          'No prior container experience needed — Episode 01 starts from zero.',
+        ])}
+
+        <hr>
+        <h2 id="part-1">Part 1: Foundations and Your First Containers</h2>
+        <h3 id="ep-01">1. Introduction to Docker</h3>
+        ${list([
+          'Why containers exist — and how they differ from virtual machines',
+          'Installing Docker and verifying your setup',
+          'Pulling and running your first image',
+          'Essential CLI commands: <code>run</code>, <code>ps</code>, <code>images</code>, <code>pull</code>, <code>logs</code>',
+        ])}
+        <h3 id="ep-02">2. Docker Architecture &amp; First Containers</h3>
+        ${list([
+          'How the client, daemon (engine) and registry fit together',
+          'Images vs containers — and why layers matter',
+          'Running containers in the background and reading their output',
+          'Debugging with <code>exec</code>, stopping containers and cleaning up',
+        ])}
+
+        <hr>
+        <h2 id="part-2">Part 2: Building Custom Images</h2>
+        <h3 id="ep-03">3. Dockerfile &amp; Building Custom Images</h3>
+        ${list([
+          'Writing a Dockerfile step by step',
+          'Build context and <code>.dockerignore</code>',
+          'Choosing base images and ordering instructions for better caching',
+          '<code>CMD</code> vs <code>ENTRYPOINT</code>, environment variables and exposed ports',
+          'Tagging images and publishing them to a registry',
+        ])}
+
+        <hr>
+        <h2 id="part-3">Part 3: Data and Networking</h2>
+        <h3 id="ep-04">4. Docker Volumes &amp; Persistent Storage</h3>
+        ${list([
+          'Why container filesystems are temporary by design',
+          'Named volumes for databases and application data',
+          'Bind mounts for local development',
+          'Choosing between volumes and bind mounts',
+        ])}
+        <h3 id="ep-05">5. Docker Networking</h3>
+        ${list([
+          'How containers talk to each other on the default bridge network',
+          'Publishing ports to reach your app from the host',
+          'Custom networks and container DNS (service discovery by name)',
+          'Debugging connectivity between containers',
+        ])}
+
+        <hr>
+        <h2 id="part-4">Part 4: Multi-Container Applications</h2>
+        <h3 id="ep-06">6. Docker Compose</h3>
+        ${list([
+          'Describing a full stack in one <code>compose.yaml</code>',
+          'Services, volumes, networks and environment variables',
+          '<code>up</code>, <code>down</code>, <code>logs</code> and <code>exec</code> workflows',
+          'Using <code>.env</code> files to keep configuration out of images',
+        ])}
+        <h3 id="ep-07">7. Multi-Container Applications <span class="article-planned">Planned</span></h3>
+        ${list([
+          'Wiring an app, database and cache together as one stack',
+          'Startup order with healthchecks',
+          'Profiles for optional services and scaling basics',
+        ])}
+        <h3 id="ep-08">8. Docker Security &amp; Best Practices <span class="article-planned">Planned</span></h3>
+        ${list([
+          'Running as a non-root user and keeping images small',
+          'Scanning images for vulnerabilities',
+          'Secrets, resource limits and production hygiene',
+        ])}
+
+        <hr>
+        <h2 id="project">The course project</h2>
+        <p>Everything builds on one small web application. You start with a single container, package it with your own Dockerfile, give it persistent storage, connect it to a database over a Docker network — then bring the whole stack up with one Compose command:</p>
+        <div class="article-code">
+          <div class="article-code-head"><span>Project layout</span><button type="button" class="code-copy">Copy code</button></div>
+          <pre><code>my-app/
+├── Dockerfile
+├── docker-compose.yml
+├── .dockerignore
+└── app/          # your application code
+
+docker compose up   # app + database, networked, one command</code></pre>
+        </div>
+        <p>Each episode adds one piece. By the end of Episode 06 you can package, run and compose a real application — Episodes 07 and 08 extend it to production-style multi-container setups.</p>
+
+        <h2 id="outcomes">Final learning outcomes</h2>
+        ${list([
+          'Explain how images, layers, containers and the Docker engine fit together.',
+          'Run, inspect, debug and clean up containers from the command line.',
+          'Write efficient Dockerfiles that use the build cache well.',
+          'Persist data correctly with named volumes and bind mounts.',
+          'Network containers and publish ports safely.',
+          'Run multi-service applications with Docker Compose and <code>.env</code> configuration.',
+        ])}
+      </div>
+
+      <div class="article-cta">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Keep learning</p>
+          <h2>Watch it, build it, ship it.</h2>
+          <p>Follow the full Docker for Engineers playlist on YouTube and grab the code from GitHub.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn" href="${dc.playlist}" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>
+          <a class="text-link" href="${dc.repo}" target="_blank" rel="noopener noreferrer">Get the code <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="Lesson navigation">
+        <a class="article-nav-card" href="#/courses/docker"><span>← Previous</span><strong>Docker Course Outline</strong></a>
+        <a class="article-nav-card next" href="${dc.playlist}" target="_blank" rel="noopener noreferrer"><span>Next · YouTube ↗</span><strong>Episode 01: Introduction to Docker</strong></a>
+      </nav>
+    </article>
+
+    <aside class="article-toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <nav>${tocLinks}</nav>
+    </aside>
+  </div>`;
+}
+
+function copyText(text, btn) {
+  const done = () => {
+    if (!btn) return;
+    const old = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => { btn.textContent = old; }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch { /* clipboard unavailable */ }
+  ta.remove();
+  done();
+}
+function initArticle() {
+  document.querySelectorAll('[data-scroll-to]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.getElementById(a.dataset.scrollTo);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  document.querySelectorAll('.code-copy').forEach((btn) => btn.addEventListener('click', () => {
+    const code = btn.closest('.article-code')?.querySelector('code');
+    if (code) copyText(code.innerText, btn);
+  }));
+  const copyBtn = document.getElementById('copy-md-btn');
+  if (copyBtn) copyBtn.addEventListener('click', () => {
+    const body = document.getElementById('docker-article');
+    if (!body) return;
+    const lines = [];
+    body.querySelectorAll(':scope > h1, :scope > h2, :scope > h3, :scope > p, :scope > ul, :scope > .article-code').forEach((el) => {
+      if (el.tagName === 'H1') lines.push(`# ${el.innerText.trim()}\n`);
+      else if (el.tagName === 'H2') lines.push(`## ${el.innerText.trim()}\n`);
+      else if (el.tagName === 'H3') lines.push(`### ${el.innerText.trim()}\n`);
+      else if (el.tagName === 'P') lines.push(`${el.innerText.trim()}\n`);
+      else if (el.tagName === 'UL') lines.push([...el.querySelectorAll('li')].map((li) => `- ${li.innerText.trim()}`).join('\n') + '\n');
+      else if (el.classList.contains('article-code')) lines.push('```\n' + el.querySelector('code').innerText.trim() + '\n```\n');
+    });
+    copyText(lines.join('\n'), copyBtn);
+  });
 }
 
 /* ---------- Roadmap ---------- */
@@ -353,8 +585,10 @@ function route() {
   const path = (location.hash || '#/').replace(/^#/, '').split('?')[0].replace(/\/$/, '') || '/';
   const parts = path.split('/').filter(Boolean);
   const current = parts[0] === 'courses' && parts[1] ? courses.find((c) => c.id === parts[1]) : null;
+  const isDockerRoadmap = path === '/courses/docker/00-orientation/00-roadmap';
 
-  if (path === '/') app.innerHTML = home();
+  if (isDockerRoadmap) app.innerHTML = dockerRoadmapArticle();
+  else if (path === '/') app.innerHTML = home();
   else if (path === '/courses') app.innerHTML = coursesPage();
   else if (parts[0] === 'courses' && current) app.innerHTML = detail(current);
   else if (path === '/roadmap') app.innerHTML = roadmap();
@@ -373,6 +607,7 @@ function route() {
   const brand = 'Systems That Ship';
   const pageMeta = path === '/' ? ['From Kubernetes to AI', 'Practical, project-led learning from Kubernetes and cloud-native platforms to GitOps, platform engineering and AI.']
     : path === '/courses' ? ['Courses', 'Browse Systems That Ship course outlines: Docker, Kubernetes, GitOps, cloud, platform engineering and AI agents.']
+    : isDockerRoadmap ? ['Docker for Engineers: Course Roadmap', 'The complete Docker for Engineers learning roadmap — from your first container to Docker Compose, with episodes, prerequisites and learning outcomes.']
     : current ? [`${current.title}`, `${current.description} ${current.lessons.length} topics, hands-on and production-minded.`]
     : path === '/roadmap' ? ['Roadmap', 'The Systems That Ship learning roadmap: foundations, automated delivery, then intelligent AI systems.']
     : path === '/about' ? ['About', 'About Systems That Ship and Amit — cloud-native and platform engineering, from Kubernetes to AI.']
@@ -383,7 +618,8 @@ function route() {
   if (descEl) descEl.setAttribute('content', pageMeta[1]);
 
   if (path === '/courses') initializeCatalog();
-  if (current) attachProgress(current.id);
+  if (isDockerRoadmap) initArticle();
+  if (current && !isDockerRoadmap) attachProgress(current.id);
 
   /* Scroll reveal */
   const reveals = document.querySelectorAll('.reveal');
