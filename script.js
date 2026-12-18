@@ -16,6 +16,15 @@ const courses = [
   { id: 'terraform', title: 'Terraform & IaC', icon: '🧱', category: 'Cloud', level: 'Intermediate', description: 'Write repeatable infrastructure definitions and manage environments safely.', lessons: ['Terraform workflow', 'Resources', 'Variables', 'State', 'Modules', 'CI plans'] },
   { id: 'linux', title: 'Linux & Networking', icon: '🖥️', category: 'Foundations', level: 'Beginner', description: 'The infrastructure fundamentals behind dependable systems.', lessons: ['Command line', 'Processes', 'Networking tools', 'Storage', 'SSH and permissions', 'Troubleshooting'] },
   { id: 'security', title: 'Cloud-Native Security', icon: '🛡️', category: 'Platform', level: 'Advanced', description: 'Protect secrets, access and workloads with practical security patterns.', lessons: ['Threat models', 'RBAC', 'Secrets', 'Image scanning', 'Policy as code', 'Auditing'] },
+  { id: 'fastapi', title: 'FastAPI Backend Engineering', icon: '⚡', category: 'Backend', level: 'Intermediate', prereq: 'Basic Python — you will be writing real APIs, not toy scripts.', project: 'a production-style REST API with authentication, a database layer and automated tests', description: 'Design, build and deploy fast, well-tested APIs with FastAPI, Pydantic and async Python.', lessons: ['FastAPI Foundations & Project Setup', 'Routes, Requests & Responses', 'Pydantic Models & Validation', 'Databases with SQLAlchemy', 'Authentication & Security', 'Testing & Async FastAPI', 'Deployment & Production'] },
+  { id: 'mlops', title: 'MLOps & Model Serving', icon: '🧪', category: 'MLOps', level: 'Advanced', prereq: 'Comfortable with Python and basic machine-learning concepts (training a model is enough).', project: 'an end-to-end ML pipeline that trains, versions, serves and monitors a model', description: 'Take models from experiments to reliable production services with tracking, versioning and monitoring.', lessons: ['MLOps Foundations', 'Experiment Tracking', 'Data & Model Versioning', 'Model Packaging & Serving APIs', 'CI/CD for ML Systems', 'Monitoring & Drift', 'Deployment Strategies'] },
+  { id: 'react', title: 'React for Engineers', icon: '⚛️', category: 'Frontend', level: 'Beginner', prereq: 'Basic JavaScript and HTML/CSS — no framework experience required.', project: 'a small single-page app with routing, data fetching, forms and tests', description: 'Build modern, component-driven user interfaces with React, hooks and tooling engineers actually use.', lessons: ['React Foundations', 'Components, Props & State', 'Hooks in Depth', 'Routing & Data Fetching', 'Forms & Validation', 'Styling & Component Libraries', 'Testing & Deployment'] },
+  { id: 'ai-automation', title: 'AI Automation Workflows', icon: '🤖', category: 'AI', level: 'Intermediate', prereq: 'Basic programming in any language and a developer API key for an AI model provider.', project: 'an automated workflow that receives, enriches and files incoming work using AI', description: 'Connect AI models to real tools and data to automate multi-step business workflows.', lessons: ['Automation Foundations', 'Working with AI Model APIs', 'Prompt Design for Automation', 'Connecting Apps & APIs', 'Building Automated Workflows', 'Error Handling & Human Review', 'Deploying Automations'] },
+  { id: 'langchain', title: 'LangChain Applications', icon: '🦜', category: 'AI', level: 'Advanced', prereq: 'Intermediate Python and familiarity with LLM APIs.', project: 'a document question-answering assistant built with LangChain and RAG', description: 'Build LLM-powered applications with chains, retrieval, tools and evaluation using LangChain.', lessons: ['LangChain Foundations', 'Prompt Templates & Output Parsers', 'Chains & Runnables', 'Retrieval-Augmented Generation', 'Tools & Function Calling', 'Memory & Conversational Apps', 'Evaluating LangChain Apps'] },
+  { id: 'langgraph', title: 'LangGraph Agents', icon: '🕸️', category: 'AI', level: 'Advanced', prereq: 'Python experience and a basic understanding of LLM tool calling.', project: 'a multi-step agent with state, conditional routing and human review checkpoints', description: 'Design stateful, controllable agent workflows with LangGraph instead of fragile prompt chains.', lessons: ['Graph-Based Agents', 'State & Node Design', 'Conditional Routing', 'Human-in-the-Loop Patterns', 'Persistence & Checkpoints', 'Multi-Agent Workflows', 'Debugging Agent Graphs'] },
+  { id: 'ai-system-design', title: 'AI System Design', icon: '🏛️', category: 'AI', level: 'Advanced', prereq: 'Some backend or cloud experience helps; the course builds the AI-specific layer on top.', project: 'a design document and working prototype architecture for a production AI feature', description: 'Architect AI systems that survive real traffic: retrieval, scaling, cost, quality and safety trade-offs.', lessons: ['Designing AI Systems', 'LLM Application Architecture', 'Retrieval & Vector Search Design', 'Scaling Inference & Caching', 'Cost, Latency & Quality Trade-offs', 'Security & Guardrails', 'Observability for AI Systems'] },
+  { id: 'mcp', title: 'MCP Servers & Tools', icon: '🔌', category: 'AI', level: 'Intermediate', prereq: 'Comfortable building small services in Python or TypeScript.', project: 'a published MCP server that exposes your own tools to AI clients', description: 'Build Model Context Protocol servers that give AI assistants secure, structured access to your tools and data.', lessons: ['Model Context Protocol Foundations', 'Building an MCP Server', 'Tools, Resources & Prompts', 'Connecting Clients & Hosts', 'Auth & Security for MCP', 'Deploying MCP Servers', 'Testing MCP Integrations'] },
+  { id: 'production-ai', title: 'Production AI Systems', icon: '🚀', category: 'AI', level: 'Advanced', prereq: 'Experience deploying at least one web service; LLM basics are covered in the first lessons.', project: 'a hardened, observable LLM service ready for real users', description: 'Run LLM applications in production: serving, evals, guardrails, observability and cost control.', lessons: ['Production AI Foundations', 'Serving & Scaling LLM Apps', 'Caching & Performance Tuning', 'Eval-Driven Development', 'Guardrails & Safety', 'Observability & Cost Control', 'Incident Response for AI'] },
 ];
 
 /* Lessons before `availableLessons` are published; the rest are planned (shown disabled) */
@@ -214,7 +223,7 @@ function detail(c) {
         <section class="box">
           <h2>Course outline</h2>
           <p>Check off topics as you complete them. Progress is saved in your browser.</p>
-          ${c.roadmapPage ? `<p><a class="text-link" href="#/${c.roadmapPage}">Read the course roadmap article <span aria-hidden="true">→</span></a></p>` : ''}
+          <p><a class="text-link" href="#/courses/${c.id}/00-orientation/00-roadmap">Read the course roadmap article <span aria-hidden="true">→</span></a></p>
           <div id="lessonList">${c.lessons.map((l, i) => {
             const planned = i >= avail;
             return `
@@ -233,7 +242,7 @@ function detail(c) {
           <p id="progressLabel" aria-live="polite">${pc}% complete</p>
           <div id="progressbar" class="progress" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pc}"><span style="width:${pc}%"></span></div>
           <p>These are course outlines — follow the hands-on walkthroughs on YouTube and GitHub.</p>
-          <div class="btn-stack">${c.roadmapPage ? `<a class="btn ghost" href="#/${c.roadmapPage}">Roadmap article</a>` : ''}${c.playlist ? `<a class="btn" href="${c.playlist}" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>` : ''}${btnGhost(c.repo ? 'GitHub repo' : 'GitHub', c.repo || GH)}${btnGhost('YouTube', YT)}</div>
+          <div class="btn-stack"><a class="btn ghost" href="#/courses/${c.id}/00-orientation/00-roadmap">Roadmap article</a>${c.playlist ? `<a class="btn" href="${c.playlist}" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>` : ''}${btnGhost(c.repo ? 'GitHub repo' : 'GitHub', c.repo || GH)}${btnGhost('YouTube', YT)}</div>
         </div>
       </aside>
     </div>
@@ -689,6 +698,125 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
   </div>`;
 }
 
+/* Generated roadmap article for every non-Docker course */
+function courseRoadmapArticle(c) {
+  const avail = availableCount(c);
+  const isAvail = c.status === 'available';
+  const partNames = ['Part 1: Foundations', 'Part 2: Core Skills', 'Part 3: Hands-On Projects', 'Part 4: Production & Next Steps'];
+  const chunks = [c.lessons.slice(0, 2), c.lessons.slice(2, 4), c.lessons.slice(4, 6), c.lessons.slice(6)].filter((g) => g.length);
+  const toc = [['prerequisites', 'Prerequisites']];
+  chunks.forEach((g, pi) => {
+    toc.push([`part-${pi + 1}`, partNames[pi]]);
+    g.forEach((lesson) => {
+      const n = c.lessons.indexOf(lesson) + 1;
+      toc.push([`lesson-${n}`, `${n}. ${lesson}`]);
+    });
+  });
+  toc.push(['project', 'The course project'], ['outcomes', 'Final learning outcomes']);
+  const tocLinks = toc.map(([id, label]) => `<a href="#" data-scroll-to="${id}">${escapeHTML(label)}</a>`).join('');
+  const lessonState = (i) => (isAvail ? (i < avail ? 'Available' : 'Planned') : 'Private');
+  let body = `
+        <h1 id="overview">${escapeHTML(c.title)}: Complete Learning Roadmap</h1>
+        <p class="article-lead">A structured roadmap for the Systems That Ship <em>${escapeHTML(c.title)}</em> course. ${escapeHTML(c.description)} This page shows exactly how the course is sequenced — what to learn first, how each topic builds on the last, and the project you will build along the way.</p>
+        <h2 id="prerequisites">Prerequisites</h2>
+        <ul>
+          <li>Comfortable with the terminal — creating folders, moving between directories and running commands.</li>
+          <li>${escapeHTML(c.prereq || `Basic familiarity with ${c.category.toLowerCase()} concepts helps, but every lesson builds up from the ground.` )}</li>
+          <li>A machine you can build and run things on — most lessons need only a laptop and an internet connection.</li>
+          <li>Follow the lessons in order: each one builds on the previous, so the sequence matters more than speed.</li>
+        </ul>`;
+  chunks.forEach((group, pi) => {
+    body += `
+        <hr>
+        <h2 id="part-${pi + 1}">${partNames[pi]}</h2>`;
+    group.forEach((lesson) => {
+      const n = c.lessons.indexOf(lesson) + 1;
+      body += `
+        <h3 id="lesson-${n}">${n}. ${escapeHTML(lesson)}</h3>
+        <p>This lesson works through ${escapeHTML(lesson.charAt(0).toLowerCase() + lesson.slice(1))} step by step — the core concepts first, then a hands-on exercise you can reproduce locally. By the end you will know how it fits into the wider workflow and which mistakes to avoid.</p>
+        <ul>
+          <li>Core concepts and the vocabulary you need</li>
+          <li>A hands-on lab built around a realistic example</li>
+          <li>Common pitfalls, debugging tips and best practices</li>
+        </ul>`;
+    });
+  });
+  const projectText = c.project || `a complete ${c.title} implementation you can run, extend and show`;
+  body += `
+        <hr>
+        <h2 id="project">The course project</h2>
+        <p>Everything in this course builds toward one project: ${escapeHTML(projectText)}. Each lesson adds one working piece, so by the final lesson the pieces assemble into something you can actually run — and keep extending after the course ends.</p>
+        <div class="article-code">
+          <div class="article-code-head"><span>Final project</span><button type="button" class="code-copy">Copy code</button></div>
+          <pre><code># built lesson by lesson, end state:
+# ${escapeHTML(projectText)}</code></pre>
+        </div>
+        <h2 id="outcomes">Final learning outcomes</h2>
+        <ul>
+          ${c.lessons.slice(0, 6).map((l) => `<li>Hands-on experience with ${escapeHTML(l.charAt(0).toLowerCase() + l.slice(1))}</li>`).join('')}
+          <li>A runnable project you can extend further and show in your portfolio</li>
+        </ul>`;
+  const next = c.playlist
+    ? { href: c.playlist, label: 'Episode 01 on YouTube', kicker: 'Next · YouTube ↗', external: true }
+    : { href: '#/courses', label: 'Browse All Courses', kicker: 'Next →' };
+  return `
+  <div class="article-shell">
+    <aside class="article-side" aria-label="${escapeHTML(c.title)} course navigation">
+      <h2 class="side-title">${escapeHTML(c.title)}</h2>
+      ${statusBadge(c)}
+      <p class="side-group-label">Orientation</p>
+      <nav class="side-links">
+        <a class="side-link active" href="#/courses/${c.id}/00-orientation/00-roadmap" aria-current="page">Roadmap</a>
+      </nav>
+      <p class="side-group-label">Course Outline</p>
+      <nav class="side-links">
+        ${c.lessons.map((l, i) => `<a class="side-link side-episode${isAvail && i >= avail ? ' planned' : ''}" href="#/courses/${c.id}"><span class="side-ep-no">${pad(i + 1)}</span><span>${escapeHTML(l)}</span><span class="side-ep-state">${lessonState(i)}</span></a>`).join('')}
+      </nav>
+      <div class="side-external">
+        <a href="#/courses/${c.id}">← Course Outline</a>
+        ${c.playlist ? `<a href="${c.playlist}" target="_blank" rel="noopener noreferrer">YouTube Playlist ↗</a>` : `<a href="${YT}" target="_blank" rel="noopener noreferrer">YouTube ↗</a>`}
+        <a href="${c.repo || GH}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </aside>
+
+    <article class="article-main">
+      <div class="article-topbar">
+        <span class="article-crumb">${escapeHTML(c.category)} · Orientation</span>
+        <button type="button" class="copy-md-btn" id="copy-md-btn">⧉ Copy Markdown</button>
+      </div>
+      <details class="article-toc-mobile">
+        <summary>On this page</summary>
+        <nav aria-label="On this page">${tocLinks}</nav>
+      </details>
+      <div class="article-body" id="docker-article">
+        ${body}
+      </div>
+
+      <div class="article-cta">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Keep learning</p>
+          <h2>Watch it, build it, ship it.</h2>
+          <p>Follow the hands-on walkthroughs on YouTube and grab the code from GitHub.</p>
+        </div>
+        <div class="cta-actions">
+          ${c.playlist ? `<a class="btn" href="${c.playlist}" target="_blank" rel="noopener noreferrer">Watch playlist ↗</a>` : btn('Browse courses →', 'courses')}
+          <a class="text-link" href="${c.repo || GH}" target="_blank" rel="noopener noreferrer">Get the code <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <nav class="article-nav" aria-label="Lesson navigation">
+        <a class="article-nav-card" href="#/courses/${c.id}"><span>← Previous</span><strong>${escapeHTML(c.title)} Outline</strong></a>
+        <a class="article-nav-card next" href="${next.href}"${next.external ? ' target="_blank" rel="noopener noreferrer"' : ''}><span>${next.kicker}</span><strong>${next.label}</strong></a>
+      </nav>
+    </article>
+
+    <aside class="article-toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <nav>${tocLinks}</nav>
+    </aside>
+  </div>`;
+}
+
 function copyText(text, btn) {
   const done = () => {
     if (!btn) return;
@@ -839,8 +967,9 @@ function route() {
   const path = (location.hash || '#/').replace(/^#/, '').split('?')[0].replace(/\/$/, '') || '/';
   const parts = path.split('/').filter(Boolean);
   const current = parts[0] === 'courses' && parts[1] ? courses.find((c) => c.id === parts[1]) : null;
-  const orientationSlug = parts[0] === 'courses' && parts[1] === 'docker' && parts[2] === '00-orientation' ? parts[3] : null;
-  const isDockerRoadmap = orientationSlug === '00-roadmap';
+  const orientationSlug = parts[0] === 'courses' && parts[2] === '00-orientation' ? parts[3] : null;
+  const isDockerRoadmap = orientationSlug === '00-roadmap' && !!current && current.id === 'docker';
+  const isCourseRoadmap = orientationSlug === '00-roadmap' && !!current && current.id !== 'docker';
   const isDockerOrientation = !!orientationSlug && ORIENTATION_ORDER.includes(orientationSlug);
   const orientationMeta = {
     '01-introduction': ['Introduction: Why Docker', 'Why Docker exists: packaging your app with its environment so it runs the same everywhere — no more "works on my machine".'],
@@ -849,6 +978,7 @@ function route() {
   };
 
   if (isDockerRoadmap) app.innerHTML = dockerRoadmapArticle();
+  else if (isCourseRoadmap) app.innerHTML = courseRoadmapArticle(current);
   else if (isDockerOrientation) app.innerHTML = orientationArticlePage(orientationSlug);
   else if (path === '/') app.innerHTML = home();
   else if (path === '/courses') app.innerHTML = coursesPage();
@@ -871,6 +1001,7 @@ function route() {
     : path === '/courses' ? ['Courses', 'Browse Systems That Ship course outlines: Docker, Kubernetes, GitOps, cloud, platform engineering and AI agents.']
     : orientationMeta[orientationSlug] ? orientationMeta[orientationSlug]
     : isDockerRoadmap ? ['Docker for Engineers: Course Roadmap', 'The complete Docker for Engineers learning roadmap — from your first container to Docker Compose, with episodes, prerequisites and learning outcomes.']
+    : isCourseRoadmap ? [`${current.title}: Course Roadmap`, `${current.description} Full course roadmap with prerequisites, sequenced lessons and final project.`]
     : current ? [`${current.title}`, `${current.description} ${current.lessons.length} topics, hands-on and production-minded.`]
     : path === '/roadmap' ? ['Roadmap', 'The Systems That Ship learning roadmap: foundations, automated delivery, then intelligent AI systems.']
     : path === '/about' ? ['About', 'About Systems That Ship and Amit — cloud-native and platform engineering, from Kubernetes to AI.']
@@ -881,8 +1012,8 @@ function route() {
   if (descEl) descEl.setAttribute('content', pageMeta[1]);
 
   if (path === '/courses') initializeCatalog();
-  if (isDockerRoadmap || isDockerOrientation) initArticle();
-  if (current && !isDockerRoadmap && !isDockerOrientation) attachProgress(current.id);
+  if (isDockerRoadmap || isDockerOrientation || isCourseRoadmap) initArticle();
+  if (current && !isDockerRoadmap && !isDockerOrientation && !isCourseRoadmap) attachProgress(current.id);
 
   /* Scroll reveal */
   const reveals = document.querySelectorAll('.reveal');
